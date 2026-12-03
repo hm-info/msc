@@ -31,16 +31,16 @@ For the build options see PLC commissioning (end of the page).
   - _(* On a machine without a revolver this is the profile's X shift: the value is added to the cut position. *)_
   - _(* On a machine with a revolver this row is not used. The X shift is the blade diameter of the selected level; see Machine with Revolver. *)_
 - `stKaliciData.fKertmeBicakGenislik[11]` … `[16]` and `[21]` … `[26]` — Notch upper/lower blade diameter - level N (mm)
-  - _(* Measured real blade diameter, in positive millimetres. If the same blade stands at more than one position, write the same diameter on those rows. *)_
-  - _(* Half of the number is added to the blade path. *)_
-  - _(* On a machine with a revolver the number itself is the profile's X shift. Writing 140 lengthens the path by 70 mm and shifts the profile 140 mm from the cut position. *)_
-  - _(* 0 and a negative value (for example −2) are not a diameter. 0 skips the X shift and removes the radius allowance. A level that will not be used stays at 0 and is not written on a profile. *)_
+  - _(* The screen name says diameter. On a machine with a revolver this row is the fine adjustment of the notch position; the measured blade diameter (such as 70 or 140) is not written here. *)_
+  - _(* The number itself is added to the cut position. Writing 70 or 140 shifts the profile by that much, and part-start end milling is done in the wrong place. *)_
+  - _(* Half of the number is added to the 1K1 slowdown point. A fixed 10 mm is added on top. Writing −2 leaves the slowdown at profile width + 9 mm: the blade enters the profile at maximum speed and goes back to fast speed before it has left the profile. The X0 pull-back before end milling is the cut position + 49 mm. *)_
+  - _(* 0 skips the X shift. A level that will not be used stays at 0 and is not written on a profile. *)_
 - `stKaliciData.fKertmeMaxVelocity` — Head Part Notching Max Speed (mm/s)
   - _(* Fast speed of K1. Used for part-start and part-end end milling. *)_
 - `stKaliciData.fKertmeSlowVelocity` — Head Part Notching Slow Speed (mm/s)
   - _(* Cutting speed of K1. Used for part-start and part-end end milling. *)_
 
-There is no separate row for these, and they are not set: mid speed (`fKertmeMidVelocity`), end milling centre position (`fKertmeCenterPosition`), end milling tolerance (`fKertmeTolerans`), profile width (`fKertmeProfilGenislik`). There is also no single `fKertmeBicakCap` row; the diameter is taken from the level row.
+There is no separate row for these, and they are not set: mid speed (`fKertmeMidVelocity`), end milling centre position (`fKertmeCenterPosition`), end milling tolerance (`fKertmeTolerans`), profile width (`fKertmeProfilGenislik`). `fKertmeTolerans` does not enter the 1K1 calculation; the slowdown allowance is a fixed 10 mm. There is also no single `fKertmeBicakCap` row; the internal diameter is filled from this level row, and the same number is the X shift.
 
 **II.** If `Tool23` and `Tool24` do not exist in the tool page, they are added to the database. _(* Master → DBMaster.mdb *)_
 
@@ -76,9 +76,9 @@ On a machine with a revolver on the end milling table, the blade is selected by 
 The level number appears in two places.
 
 1. **It is written in the profile definition** (Profiles and Macros → Profile Definitions, "Notch Level" column). It tells which blade and which revolver position are used for that profile. The tens digit selects the blade: 1 = upper blade, 2 = lower blade. The ones digit is the revolver position (1–6). So 11 = upper blade, revolver position 1; 21 = lower blade, revolver position 1; 13 = upper blade, revolver position 3.
-2. **It has a counterpart in the parameters** (Parameters → 08_NOTCHING, for example the row "Notch upper blade diameter - level 11 (mm)"; `stKaliciData.fKertmeBicakGenislik[11]`). The measured diameter of that blade is entered in the level's row (positive mm). The machine calculates the blade path from half of this diameter. On a machine with a revolver it also calculates the profile's X shift from the diameter itself; the "Head Part Notching offset" row is not used.
+2. **It has a counterpart in the parameters** (Parameters → 08_NOTCHING, for example the row "Notch upper blade diameter - level 11 (mm)"; `stKaliciData.fKertmeBicakGenislik[11]`). The measured diameter is not entered. The fine adjustment of the notch position is entered (a few mm, and it may be negative). The number itself is the profile's X shift. The "Head Part Notching offset" row is not used on a revolver. Half of the number is added to the 1K1 slowdown point; the fixed allowance is 10 mm.
 
-Example: if level 11 is selected in the profile and the row is 70, before part-end end milling the machine turns the revolver to position 1, uses the upper blade, adds 35 mm to the blade path and shifts the profile 70 mm from the cut position.
+Example: if the profile level is 11 and the row is −2, before part-end end milling the revolver turns to position 1, the upper blade is used, and the profile shifts 2 mm from the cut position. The slowdown point is the profile width + 9 mm. Writing 70 on the same row shifts the profile by 70 mm.
 
 | Level | Blade | Revolver position | Row where the value is entered |
 | ----- | ----- | ----------------- | --------------------------------- |
@@ -99,7 +99,7 @@ The revolver position number 1–6 and the physical order of the blades are chec
 
 ### Steps for service
 
-1. On **Parameters > 08_NOTCHING**, in the row **Notch upper blade diameter - level N (mm)** (levels 11–16) or **Notch lower blade diameter - level N (mm)** (levels 21–26) of each level that will be used, enter the measured diameter of that blade (positive mm). If the same blade is at more than one position, enter the same diameter. A level that will not be used can stay at 0. 0 or a negative value is not written on a profile.
+1. On **Parameters > 08_NOTCHING**, in the row **Notch upper blade diameter - level N (mm)** (levels 11–16) or **Notch lower blade diameter - level N (mm)** (levels 21–26) of each level that will be used, do not enter the measured diameter. Enter the fine adjustment of the notch position (a few mm; it may be negative). A diameter such as 70 or 140 shifts the profile by that much. A level that will not be used stays at 0 and is not written on a profile.
 2. On **Profile Definitions**, set the **Notch** box and the **Notch Level** for the profile (see below).
 3. Make a trial cut; check the end milling position and the position the revolver turns to.
 4. If the **Notch Level** of the profile differs from the last confirmed level, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the level defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this level. After the machine is switched on again, the warning also appears once for the first profile that has a level; confirm it in the same way.
@@ -109,7 +109,7 @@ The revolver position number 1–6 and the physical order of the blades are chec
 - Tick **Notch** if both ends of every part of the profile are to be end milled. **Notch Level** must then be entered (it cannot be 0).
 - If **Notch** is not ticked, end milling is done only where the job file uses tool 23 (part start, `H043`) or tool 24 (part end, `H044`). **Notch Level** still selects the blade for these operations, so it must be entered in this case too.
 
-> **Warning:** The measured blade diameter is written in the row (positive mm). Half of the number is added to the blade path. On a machine with a revolver the number itself is the profile's X shift; the offset row is not used. 0 and a negative value (for example −2) are not a diameter: 0 skips the X shift and removes the radius allowance. A level whose value is 0 must not be written on any profile. After the diameter is changed, the first end milling is run at low speed and checked by eye.
+> **Warning:** The screen name says diameter; on a machine with a revolver the row is the X shift. The measured diameter is not written; the fine adjustment is written. A level at 0 is not written on a profile. After the value is changed, the first end milling is run at low speed and checked by eye: half of the number also moves the 1K1 slowdown point, and the fixed allowance is 10 mm.
 
 ### How the revolver works
 
@@ -123,7 +123,7 @@ The revolver position number 1–6 and the physical order of the blades are chec
 On a machine with a revolver (for the PLC build option see PLC commissioning):
 
 - The front pin is used for end milling; the rear pin is cancelled (rear pin valve control and rear pin piston alarms are disabled).
-- Head Part Notching offset (`stKaliciData.fKertmeOffset`) is not used on a revolver. The blade diameter of the selected level is both the radius of the blade path (half the diameter) and the profile's X shift (the diameter itself).
+- Head Part Notching offset (`stKaliciData.fKertmeOffset`) is not used on a revolver. The number in the level row is itself the profile's X shift, and half of it is the 1K1 slowdown allowance. The extra allowance is a fixed 10 mm. The measured blade diameter is not written in this row.
 
 **I.** Level rules:
 
