@@ -99,6 +99,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 1. **Parametreler → 08_NOTCHING** sayfasında kullanılacak her kademenin satırına o konumdaki bıçağın gerçek çapını yazın. Kullanılmayacak kademe 0 kalabilir.
 2. **Profiller ve Makrolar → Profil Tanımları** sayfasında profil için **kertme sütununu** ve **kertme kademesini** seçin.
 3. Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.
+4. Profilin kertme kademesi en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra **Start** butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.
 
 > **Uyarı:** Çap değeri 0 olan kademe hiçbir profile yazılmamalıdır. PLC bu kademede bıçak çapını 0 alır; kertme konumu yarıçap kadar yanlış hesaplanır, kertme yanlış yerde veya derinlikte yapılır ve çarpma riski oluşur.
 
@@ -130,6 +131,7 @@ Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 | 6087  | Parça Başı Kertme Yapılırken Hata Oluştu !             | Parça başı kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin. |
 | 6088  | Parça Sonu Kertme Yapılırken Hata Oluştu !             | Parça sonu kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin. |
 | 6127  | Tabla Konum Revolveri Hedef Pozisyona Ulaşamadı !      | Revolver hedef konuma gelmedi. İlgili sensörü veya hava beslemesini kontrol edin.         |
+| 6333  | Makinede Takılı Olan Kertme Bıçağı Profilde Tanımlanan İle Uyumsuz ! | Besleme sırasında profilin kertme kademesi en son onaylanan kademeden farklı. Makine bekler, Start lambası yanıp söner. Profildeki kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra Start butonuna 3 saniye basılı tutun; uyarı kalkar ve makine devam eder. |
 
 ## PLC devreye alma (mühendis için)
 
