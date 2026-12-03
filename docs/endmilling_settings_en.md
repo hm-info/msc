@@ -34,7 +34,7 @@ _(* Parameters → Cutting Station *)_
   - _(* Maximum width dimension of the profiles to be end milled *)_
 - `stKaliciData.fKertmeBicakCap`
   - _(* Diameter of the large blade in end milling *)_
-  - _(* On a machine with a revolver, while working with step 11–26, the PLC replaces this value with the blade diameter of the step; see Machine with Revolver *)_
+  - _(* On a machine with a revolver, while working with level 11–26, the PLC replaces this value with the blade diameter of the level; see Machine with Revolver *)_
 - `stKaliciData.fKertmeTolerans`
   - _(* Blade clearance value from the profile after end milling operation *)_
 - `stKaliciData.fKertmeMaxVelocity`
@@ -45,7 +45,7 @@ _(* Parameters → Cutting Station *)_
 
 ![image001](_media/endmilling/image001.png)
 
-**III.** In profile definitions, the **end milling column** and **end milling step** are selected for the desired profile. Step values: on a machine without a revolver, 1 (upper blade) or 2 (lower blade); on a machine with a revolver, 11–16 or 21–26 _(* see Machine with Revolver *)_.
+**III.** In profile definitions, the **end milling column** and **end milling level** are selected for the desired profile. Level values: on a machine without a revolver, 1 (upper blade) or 2 (lower blade); on a machine with a revolver, 11–16 or 21–26 _(* see Machine with Revolver *)_.
 
 ![image003](_media/endmilling/image003.png)
 _(* Profiles and Macros → Profile Definitions *)_
@@ -66,16 +66,16 @@ _(* Profiles and Macros → Profile-Macro Definitions *)_
 
 ## Machine with Revolver
 
-On a machine with a revolver on the end milling table, the blade is selected by the step number and a separate blade diameter is entered for each step.
+On a machine with a revolver on the end milling table, the blade is selected by the level number and a separate blade diameter is entered for each level.
 
 ### What does the level number mean? (example: 11)
 
 The level number appears in two places.
 
-1. **It is written in the profile definition** (Profiles and Macros → Profile Definitions, "end milling step" column). It tells which blade and which revolver position are used for that profile. The tens digit selects the blade: 1 = upper blade, 2 = lower blade. The ones digit is the revolver position (1–6). So 11 = upper blade, revolver position 1; 21 = lower blade, revolver position 1; 13 = upper blade, revolver position 3.
+1. **It is written in the profile definition** (Profiles and Macros → Profile Definitions, "end milling level" column). It tells which blade and which revolver position are used for that profile. The tens digit selects the blade: 1 = upper blade, 2 = lower blade. The ones digit is the revolver position (1–6). So 11 = upper blade, revolver position 1; 21 = lower blade, revolver position 1; 13 = upper blade, revolver position 3.
 2. **It has a counterpart in the parameters** (Parameters → 08_NOTCHING, for example the row "Notch upper blade diameter - level 11 (mm)"; `stKaliciData.fKertmeBicakGenislik[11]`). The diameter of the blade at that position is entered here; the machine calculates the end milling position from this diameter.
 
-Example: if step 11 is selected in the profile and the "level 11" row contains 70, before part-end end milling the machine turns the revolver to position 1, uses the upper blade and takes the blade diameter as 70 mm.
+Example: if level 11 is selected in the profile and the "level 11" row contains 70, before part-end end milling the machine turns the revolver to position 1, uses the upper blade and takes the blade diameter as 70 mm.
 
 | Level | Blade | Revolver position | Row where the diameter is entered |
 | ----- | ----- | ----------------- | --------------------------------- |
@@ -96,19 +96,19 @@ The revolver position number 1–6 and the physical order of the blades are chec
 
 ### Steps for service
 
-1. On **Parameters → 08_NOTCHING**, enter the actual diameter of the blade at that position in the row of each step that will be used. A step that will not be used can stay at 0.
-2. On **Profiles and Macros → Profile Definitions**, select the **end milling column** and the **end milling step** for the profile.
+1. On **Parameters → 08_NOTCHING**, enter the actual diameter of the blade at that position in the row of each level that will be used. A level that will not be used can stay at 0.
+2. On **Profiles and Macros → Profile Definitions**, select the **end milling column** and the **end milling level** for the profile.
 3. Make a trial cut; check the end milling position and the position the revolver turns to.
-4. If the end milling step of the profile differs from the last confirmed step, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the step defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this step. After the machine is switched on again, the warning also appears once for the first profile that has a step; confirm it in the same way.
+4. If the end milling level of the profile differs from the last confirmed level, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the level defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this level. After the machine is switched on again, the warning also appears once for the first profile that has a level; confirm it in the same way.
 
-> **Warning:** A step whose diameter value is 0 must not be written to any profile. The PLC takes the blade diameter as 0 for this step; the end milling position is calculated wrong by the radius, the end milling is done at the wrong place or depth, and there is a risk of collision.
+> **Warning:** A level whose diameter value is 0 must not be written to any profile. The PLC takes the blade diameter as 0 for this level; the end milling position is calculated wrong by the radius, the end milling is done at the wrong place or depth, and there is a risk of collision.
 
 ### How the revolver works
 
 - The revolver is a 6-position stop on the cutting table (a stepped series of bolts). Each position corresponds to one end milling blade.
 - The revolver matters only for **part-end** end milling. The table stops by resting on the front pin through the selected revolver bolt. On a machine with a revolver the front pin is used and the rear pin is cancelled.
 - In **part-start** end milling the table opens fully; the revolver bolt does not rest on any pin and the revolver is not used.
-- In part-end end milling the PLC turns the revolver to the position of the step before end milling and waits for the revolver to reach it. If the revolver cannot reach the target position, alarm 6127 is given.
+- In part-end end milling the PLC turns the revolver to the position of the level before end milling and waits for the revolver to reach it. If the revolver cannot reach the target position, alarm 6127 is given.
 
 ### Settings
 
@@ -117,21 +117,21 @@ On a machine with a revolver (for the PLC build option see PLC commissioning):
 - The front pin is used for end milling; the rear pin is cancelled (rear pin valve control and rear pin piston alarms are disabled).
 - The blade diameter is used as the end milling offset instead of `stKaliciData.fKertmeOffset`.
 
-**I.** Step rules:
+**I.** Level rules:
 
-- On a machine with a revolver, the step must be one of the values in the table above; other values (1, 2, 17, 27, etc.) are invalid.
-- In a profile with the end milling column selected, the step cannot be 0 (alarm 6083).
-- Even if the end milling column is not selected, a step must be entered for a profile that is end milled with tool 23 / 24 (`H043` / `H044`). On a machine with a revolver, if the step is left at 0, the job gives alarm 6087 / 6088 while running.
+- On a machine with a revolver, the level must be one of the values in the table above; other values (1, 2, 17, 27, etc.) are invalid.
+- In a profile with the end milling column selected, the level cannot be 0 (alarm 6083).
+- Even if the end milling column is not selected, a level must be entered for a profile that is end milled with tool 23 / 24 (`H043` / `H044`). On a machine with a revolver, if the level is left at 0, the job gives alarm 6087 / 6088 while running.
 
 **II.** Related alarms:
 
 | Alarm | Text                                                    | Meaning                                                                                   |
 | ----- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| 6083  | Invalid Notch Level Defined !                           | Step is invalid at job start. Correct the step in profile definitions and restart the job. |
-| 6087  | Error Occurred During Front Notching !                  | Error in part-start end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
-| 6088  | Error Occurred During Rear Notching !                   | Error in part-end end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
+| 6083  | Invalid Notch Level Defined !                           | Level is invalid at job start. Correct the level in profile definitions and restart the job. |
+| 6087  | Error Occurred During Front Notching !                  | Error in part-start end milling. On a machine with a revolver, an invalid level also gives this alarm; check the level and restart the job. |
+| 6088  | Error Occurred During Rear Notching !                   | Error in part-end end milling. On a machine with a revolver, an invalid level also gives this alarm; check the level and restart the job. |
 | 6127  | Table Positioning Revolver Could Not Reach Target Position ! | The revolver did not reach the target position. Check the relevant sensor or the air supply. |
-| 6333  | Installed Notch Blade Is Incompatible With Profile Definition ! | During feeding, the end milling step of the profile differs from the last confirmed step. The machine waits and the Start lamp blinks. Check that the blade matching the step in the profile is installed (replace the blade if needed), then press and hold the Start button for 3 seconds; the warning clears and the machine continues. |
+| 6333  | Installed Notch Blade Is Incompatible With Profile Definition ! | During feeding, the end milling level of the profile differs from the last confirmed level. The machine waits and the Start lamp blinks. Check that the blade matching the level in the profile is installed (replace the blade if needed), then press and hold the Start button for 3 seconds; the warning clears and the machine continues. |
 
 ## PLC commissioning (for engineers)
 
