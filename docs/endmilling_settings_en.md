@@ -99,6 +99,7 @@ The revolver position number 1–6 and the physical order of the blades are chec
 1. On **Parameters → 08_NOTCHING**, enter the actual diameter of the blade at that position in the row of each step that will be used. A step that will not be used can stay at 0.
 2. On **Profiles and Macros → Profile Definitions**, select the **end milling column** and the **end milling step** for the profile.
 3. Make a trial cut; check the end milling position and the position the revolver turns to.
+4. If the end milling step of the profile differs from the last confirmed step, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the step defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this step. After the machine is switched on again, the warning also appears once for the first profile that has a step; confirm it in the same way.
 
 > **Warning:** A step whose diameter value is 0 must not be written to any profile. The PLC takes the blade diameter as 0 for this step; the end milling position is calculated wrong by the radius, the end milling is done at the wrong place or depth, and there is a risk of collision.
 
@@ -130,6 +131,7 @@ On a machine with a revolver (for the PLC build option see PLC commissioning):
 | 6087  | Error Occurred During Front Notching !                  | Error in part-start end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
 | 6088  | Error Occurred During Rear Notching !                   | Error in part-end end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
 | 6127  | Table Positioning Revolver Could Not Reach Target Position ! | The revolver did not reach the target position. Check the relevant sensor or the air supply. |
+| 6333  | Installed Notch Blade Is Incompatible With Profile Definition ! | During feeding, the end milling step of the profile differs from the last confirmed step. The machine waits and the Start lamp blinks. Check that the blade matching the step in the profile is installed (replace the blade if needed), then press and hold the Start button for 3 seconds; the warning clears and the machine continues. |
 
 ## PLC commissioning (for engineers)
 
