@@ -18,28 +18,29 @@ Derleme seçenekleri için bkz. PLC devreye alma (sayfanın sonu).
 
 ## MSC
 
-**I.** Kertme Pozisyonlaması için gerekli parametreler ayarlanmalıdır.  
+**I.** Kertme konumlaması **Parametreler → 08_NOTCHING** sayfasından ayarlanır. Ayarlanan satırlar bunlardır.
 
-  _(* Parametreler → Kesim İst. *)_
-  
-- `stKaliciData.PosLmtMin_1K1`
-- `stKaliciData.PosLmtMax_1K1`
-  - _(* 1K1 limitler kalıcıdatadan değişir, TSM programından limitler değiştirilemez. *)_
-  - _(* Maks. limit pozisyonu Kertme İleri Sensörü görmeyecek şekilde ayarlanmalıdır. *)_
-- `stKaliciData.fKertmeOffset`
-  - _(* Profilin kertme pozisyonuna gelmesi için kullanılan offset değeri *)_
-- `stKaliciData.fKertmeCenterPosition`
-  - _(* Kertme bıçağının tablanın sıfır noktasından geçtiği pozisyon *)_
-- `stKaliciData.fKertmeProfilGenislik`
-  - _(* Kertme yapılacak profillerdeki maks. genişlik ölçüsü *)_
-- `stKaliciData.fKertmeBicakCap`
-  - _(* Kertmedeki büyük bıçağın çap ölçüsü *)_
-  - _(* Revolverli makinede kademe 11–26 ile çalışırken bu değer yerine kademenin satırındaki değer kullanılır; bkz. Revolverli Makine *)_
-- `stKaliciData.fKertmeTolerans`
-  - _(* Kertme işleminden sonra bıçağın profilden kurtulma değeri *)_
-- `stKaliciData.fKertmeMaxVelocity`
-- `stKaliciData.fKertmeMidVelocity`
-- `stKaliciData.fKertmeSlowVelocity`
+- `stKaliciData.PosLmtMin_1K1` — 1K1 ekseni minimum limit pozisyonu (mm)
+- `stKaliciData.PosLmtMax_1K1` — 1K1 ekseni maksimum limit pozisyonu (mm)
+  - _(* 1K1 yazılım limitleri bu satırlardan gelir. *)_
+  - _(* Bıçak ileri sensörü, eksen minimum limite giderken beklenir. Maksimum limit karşı uçtur. *)_
+- `stKaliciData.KertmeEkseniHomePoz` — Kertme ekseni home pozisyonu (mm)
+- `stKaliciData.KertmeBicakKilitPoz` — Kertme ekseni park ve bıçak kilit pozisyonu (mm)
+  - _(* Kertme bitince bıçak bu konuma park eder. *)_
+- `stKaliciData.fKertmeOffset` — Kertme tool X offset değeri (mm)
+  - _(* Revolversiz makinede profilin X kaymasıdır: kesim konumuna bu değer eklenir. *)_
+  - _(* Revolverli makinede bu satır kullanılmaz. X kayması, seçilen kademenin bıçak çapıdır; bkz. Revolverli Makine. *)_
+- `stKaliciData.fKertmeBicakGenislik[11]` … `[16]` ve `[21]` … `[26]` — Kertme üst/alt bıçak çapı - kademe N (mm)
+  - _(* Ölçülen gerçek bıçak çapı, artı milimetre. Aynı bıçak birden fazla konumda duruyorsa o satırlara aynı çap yazılır. *)_
+  - _(* Sayının yarısı bıçak yoluna eklenir. *)_
+  - _(* Revolverli makinede sayının kendisi profilin X kayması olur. 140 yazılırsa yol 70 mm uzar, profil kesim konumundan 140 mm kayar. *)_
+  - _(* 0 ve eksi (örneğin −2) çap değildir. 0, X kaymasını atlar ve yarıçap payını kaldırır. Kullanılmayacak kademe 0 kalır ve profile yazılmaz. *)_
+- `stKaliciData.fKertmeMaxVelocity` — Parça Başı Kertme Maksimum Hız (mm/s)
+  - _(* K1 hızlı hızı. Parça başı ve parça sonu kertmede kullanılır. *)_
+- `stKaliciData.fKertmeSlowVelocity` — Parça Başı Kertme Yavaş Hız (mm/s)
+  - _(* K1 kesim hızı. Parça başı ve parça sonu kertmede kullanılır. *)_
+
+Ekranda ayrı satır yoktur, ayarlanmaz: orta hız (`fKertmeMidVelocity`), kertme merkez pozisyonu (`fKertmeCenterPosition`), kertme toleransı (`fKertmeTolerans`), profil genişliği (`fKertmeProfilGenislik`). Tek bir `fKertmeBicakCap` satırı da yoktur; çap, kademe satırından alınır.
 
 **II.** `Tool23` ve `Tool24` takım sayfasında yok ise database eklenir. _(* Master → DBMaster.mdb *)_
 
@@ -73,9 +74,9 @@ Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla
 Kademe numarası iki yerde geçer.
 
 1. **Profil tanımında yazılır** (Profiller ve Makrolar → Profil Tanımları, "Kertme Kademesi" sütunu). O profil için hangi bıçağın ve hangi revolver konumunun kullanılacağını söyler. Onlar basamağı bıçağı belirler: 1 = üst bıçak, 2 = alt bıçak. Birler basamağı revolver konumudur (1–6). Yani 11 = üst bıçak, revolver 1. konum; 21 = alt bıçak, revolver 1. konum; 13 = üst bıçak, revolver 3. konum.
-2. **Parametrelerde karşılığı vardır** (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; `stKaliciData.fKertmeBicakGenislik[11]`). Her kademenin satırına o kademe için kullanılacak değer girilir. Makine kertme konumunu bu değerden hesaplar.
+2. **Parametrelerde karşılığı vardır** (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; `stKaliciData.fKertmeBicakGenislik[11]`). Her kademenin satırına o bıçağın ölçülen çapı girilir (artı mm). Makine bıçak yolunu bu çapın yarısından hesaplar. Revolverli makinede profilin X kaymasını da çapın kendisinden hesaplar; "Kertme tool X offset değeri" satırı kullanılmaz.
 
-Örnek: profilde kademe 11 seçili ise makine parça sonu kertmesinden önce revolveri 1. konuma çevirir ve üst bıçağı kullanır; kertme konumunu "kademe 11" satırındaki değerden hesaplar.
+Örnek: profilde kademe 11 seçili ve satırda 70 yazılı ise makine parça sonu kertmesinden önce revolveri 1. konuma çevirir, üst bıçağı kullanır, bıçak yoluna 35 mm ekler ve profili kesim konumundan 70 mm kaydırır.
 
 | Kademe | Bıçak | Revolver konumu | Değerin girildiği satır |
 | ------ | ----- | --------------- | --------------------- |
@@ -96,7 +97,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 
 ### Servis için adımlar
 
-1. **Parametreler > 08_NOTCHING** sayfasında kullanılacak her kademenin **Kertme üst bıçak çapı - kademe N (mm)** (kademe 11–16) veya **Kertme alt bıçak çapı - kademe N (mm)** (kademe 21–26) satırına o kademe için kullanılacak değeri yazın. Kullanılmayacak kademe 0 kalabilir.
+1. **Parametreler > 08_NOTCHING** sayfasında kullanılacak her kademenin **Kertme üst bıçak çapı - kademe N (mm)** (kademe 11–16) veya **Kertme alt bıçak çapı - kademe N (mm)** (kademe 21–26) satırına o bıçağın ölçülen çapını yazın (artı mm). Aynı bıçak birden fazla konumdaysa aynı çapı yazın. Kullanılmayacak kademe 0 kalabilir. 0 veya eksi bir profile yazılmaz.
 2. **Profil Tanımları** sayfasında profil için **Kertme** kutusunu ve **Kertme Kademesi**'ni ayarlayın (aşağıya bakın).
 3. Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.
 4. Profilin **Kertme Kademesi** en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra **Start** butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.
@@ -106,11 +107,11 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 - Profilin her parçasının iki ucunda da kertme yapılacaksa **Kertme** kutusunu işaretleyin. Bu durumda **Kertme Kademesi** girilmelidir (0 olamaz).
 - **Kertme** kutusu işaretli değilse kertme yalnız iş dosyasında takım 23 (parça başı, `H043`) veya takım 24 (parça sonu, `H044`) kullanılan yerde yapılır. **Kertme Kademesi** bu işlemlerde de bıçağı seçer; bu yüzden kutu işaretli olmasa bile girilmelidir.
 
-> **Uyarı:** Değeri girilmemiş (0) kademe hiçbir profile yazılmamalıdır. Kademe değeri değiştirildikten sonra ilk kertme düşük hızda ve gözle kontrol edilerek denenmelidir.
+> **Uyarı:** Satıra ölçülen bıçak çapı yazılır (artı mm). Sayının yarısı bıçak yoluna eklenir. Revolverli makinede sayının kendisi profilin X kaymasıdır; ofset satırı kullanılmaz. 0 ve eksi (örneğin −2) çap değildir: 0, X kaymasını atlar ve yarıçap payını kaldırır. Değeri 0 olan kademe hiçbir profile yazılmaz. Çap değiştirildikten sonra ilk kertme düşük hızda ve gözle kontrol edilir.
 
 ### Revolver nasıl çalışır
 
-- Revolver, kesim tablasında 6 konumlu bir dayamadır (kademeli cıvata dizisi). Her konum bir kertme bıçağına karşılık gelir.
+- Revolver, kesim tablasında 6 konumlu bir dayamadır (kademeli cıvata dizisi). Üst ve alt iki ayrı bıçaktır. Birler basamağı dayama konumudur (1–6), ayrı bir bıçak değildir. 11 ve 21 ikisi de konum 1'dir: biri üst bıçak, biri alt bıçak.
 - Revolver yalnız **parça sonu** kertmede önemlidir. Tabla, seçili revolver cıvatası üzerinden ön pime dayanarak durur. Revolverli makinede ön pim kullanılır, arka pim iptaldir.
 - **Parça başı** kertmede tabla tam açılır; revolver cıvatası hiçbir pime dayanmaz, revolver kullanılmaz.
 - Parça sonu kertmede PLC, kertmeden önce revolveri kademenin konumuna çevirir ve revolverin konuma ulaşmasını bekler. Revolver hedef konuma ulaşamazsa alarm 6127 verir.
@@ -120,7 +121,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 
 - Kertmede ön pim kullanılır; arka pim iptaldir (arka pim valf kontrolü ve arka pim piston alarmları devre dışıdır).
-- Kertme ofseti (`stKaliciData.fKertmeOffset`) yerine kademenin satırındaki değer kullanılır.
+- Kertme tool X offset değeri (`stKaliciData.fKertmeOffset`) revolverde kullanılmaz. Seçilen kademenin bıçak çapı hem bıçak yolunun yarıçapı (çapın yarısı) hem profilin X kayması (çapın kendisi) olur.
 
 **I.** Kademe kuralları:
 
@@ -142,7 +143,7 @@ Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 
 **I.** Gerekli opsiyonlar aktif edilir.
 
-_(* PLC → GV_Definitons.exp *)_
+_(* PLC → GV_DEFINITIONS.EXP *)_
 
 - `C_OPTION_END_MILLING` (* Makinede kertme opsiyonu *)
 - `C_REVERSE_ENDMILLING` (* Kertme bıçağı ters *)
