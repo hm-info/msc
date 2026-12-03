@@ -48,6 +48,8 @@ There is no separate row for these, and they are not set: mid speed (`fKertmeMid
 
 **III.** In profile definitions, the **Notch** box and **Notch Level** are set for the desired profile. Level values: on a machine without a revolver, 1 (upper blade) or 2 (lower blade); on a machine with a revolver, 11–16 or 21–26 _(* see Machine with Revolver *)_.
 
+_(* On SC220-80 the same column (ProfT6) is Finn Offset, not the notch level; see [Profile Definitions](profile_definitions_en.md). *)_
+
 ![image003](_media/endmilling/image003.png)
 _(* Profiles and Macros → Profile Definitions *)_
 
