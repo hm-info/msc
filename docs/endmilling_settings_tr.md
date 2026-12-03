@@ -74,6 +74,29 @@ _(* Profiller ve Makrolar → Profil-Makro Tanımları *)_
 
 Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla yapılır ve her kademe için ayrı bıçak çapı girilir.
 
+### Servis için adımlar
+
+1. **Parametreler → 08_NOTCHING** sayfasında her kademenin bıçak çapı satırına (_Kertme üst bıçak çapı - kademe N (mm)_ veya _Kertme alt bıçak çapı - kademe N (mm)_; `stKaliciData.fKertmeBicakGenislik[N]`) o konumdaki bıçağın gerçek çapını yazın. Kullanılmayacak kademe 0 kalabilir.
+2. **Profiller ve Makrolar → Profil Tanımları** sayfasında profil için **kertme sütununu** ve **kertme kademesini** seçin (üst bıçak 11–16, alt bıçak 21–26).
+3. Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.
+
+Örnek: üst bıçağın çapı 70 mm ve bıçak revolver konumu 1'de ise _Kertme üst bıçak çapı - kademe 11 (mm)_ satırına 70 yazılır; profilde kertme kademesi 11 seçilir.
+
+Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kontrol edilir.
+
+> **Uyarı:** Çap değeri 0 olan kademe hiçbir profile yazılmamalıdır. PLC bu kademede bıçak çapını 0 alır; kertme konumu yarıçap kadar yanlış hesaplanır, kertme yanlış yerde veya derinlikte yapılır ve çarpma riski oluşur.
+
+### Revolver nasıl çalışır
+
+- Revolver, kesim tablasında 6 konumlu bir dayamadır (kademeli cıvata dizisi). Her konum bir kertme bıçağına karşılık gelir.
+- Revolver yalnız **parça sonu** kertmede önemlidir. Tabla, seçili revolver cıvatası üzerinden ön pime dayanarak durur. Revolverli makinede ön pim kullanılır, arka pim iptaldir.
+- **Parça başı** kertmede tabla tam açılır; revolver cıvatası hiçbir pime dayanmaz, revolver kullanılmaz.
+- Revolver konumu, profil tanımındaki kertme kademesiyle seçilir: 11 / 21 → konum 1 … 16 / 26 → konum 6. Onlar basamağı üst (1x) veya alt (2x) bıçağı belirler.
+- Parça sonu kertmede PLC, kertmeden önce revolveri seçilen konuma çevirir ve revolverin konuma ulaşmasını bekler. Revolver hedef konuma ulaşamazsa alarm 6127 verir (PLC V26.2.12.2 ve sonrası).
+- PLC kertme konumunu seçilen kademenin bıçak çapından hesaplar. Bu yüzden her kademeye o konumdaki bıçağın gerçek çapı girilmelidir.
+
+### Ayarlar
+
 **I.** PLC'de revolver opsiyonu aktif edilir. Standartta kapalıdır.
 
 _(* PLC → GV_Definitons.exp *)_

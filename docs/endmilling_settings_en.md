@@ -74,6 +74,29 @@ _(* Profiles and Macros → Profile-Macro Definitions *)_
 
 On a machine with a revolver on the end milling table, the blade is selected by the step number and a separate blade diameter is entered for each step.
 
+### Steps for service
+
+1. On **Parameters → 08_NOTCHING**, in the blade diameter row of each step (_Notch upper blade diameter - level N (mm)_ or _Notch lower blade diameter - level N (mm)_; `stKaliciData.fKertmeBicakGenislik[N]`), enter the actual diameter of the blade at that position. A step that will not be used can stay at 0.
+2. On **Profiles and Macros → Profile Definitions**, select the **end milling column** and the **end milling step** for the profile (upper blade 11–16, lower blade 21–26).
+3. Make a trial cut; check the end milling position and the position the revolver turns to.
+
+Example: if the upper blade diameter is 70 mm and the blade is at revolver position 1, enter 70 in the row _Notch upper blade diameter - level 11 (mm)_ and select end milling step 11 in the profile.
+
+The revolver position number 1–6 and the physical order of the blades are checked on the machine.
+
+> **Warning:** A step whose diameter value is 0 must not be written to any profile. The PLC takes the blade diameter as 0 for this step; the end milling position is calculated wrong by the radius, the end milling is done at the wrong place or depth, and there is a risk of collision.
+
+### How the revolver works
+
+- The revolver is a 6-position stop on the cutting table (a stepped series of bolts). Each position corresponds to one end milling blade.
+- The revolver matters only for **part-end** end milling. The table stops by resting on the front pin through the selected revolver bolt. On a machine with a revolver the front pin is used and the rear pin is cancelled.
+- In **part-start** end milling the table opens fully; the revolver bolt does not rest on any pin and the revolver is not used.
+- The revolver position is selected by the end milling step in the profile definition: 11 / 21 → position 1 … 16 / 26 → position 6. The tens digit selects the upper (1x) or lower (2x) blade.
+- In part-end end milling the PLC turns the revolver to the selected position before end milling and waits for the revolver to reach it. If the revolver cannot reach the target position, alarm 6127 is given (PLC V26.2.12.2 and later).
+- The PLC calculates the end milling position from the blade diameter of the selected step. For this reason the actual diameter of the blade at that position must be entered for each step.
+
+### Settings
+
 **I.** The revolver option is activated in the PLC. It is off in the standard.
 
 _(* PLC → GV_Definitons.exp *)_
