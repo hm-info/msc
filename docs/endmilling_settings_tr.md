@@ -66,18 +66,18 @@ _(* Profiller ve Makrolar → Profil-Makro Tanımları *)_
 
 ## Revolverli Makine
 
-Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla yapılır ve her kademe için ayrı bıçak çapı girilir.
+Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla yapılır ve her kademe için ayrı bir değer girilir.
 
 ### Kademe numarası ne demek? (örnek: 11)
 
 Kademe numarası iki yerde geçer.
 
 1. **Profil tanımında yazılır** (Profiller ve Makrolar → Profil Tanımları, "Kertme Kademesi" sütunu). O profil için hangi bıçağın ve hangi revolver konumunun kullanılacağını söyler. Onlar basamağı bıçağı belirler: 1 = üst bıçak, 2 = alt bıçak. Birler basamağı revolver konumudur (1–6). Yani 11 = üst bıçak, revolver 1. konum; 21 = alt bıçak, revolver 1. konum; 13 = üst bıçak, revolver 3. konum.
-2. **Parametrelerde karşılığı vardır** (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; `stKaliciData.fKertmeBicakGenislik[11]`). O konumdaki bıçağın çapı buraya girilir; makine kertme konumunu bu çaptan hesaplar.
+2. **Parametrelerde karşılığı vardır** (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; `stKaliciData.fKertmeBicakGenislik[11]`). Her kademenin satırına o kademe için kullanılacak değer girilir. Makine kertme konumunu bu değerden hesaplar.
 
-Örnek: profilde kademe 11 seçili ve "kademe 11" satırında 70 yazıyorsa, makine parça sonu kertmesinden önce revolveri 1. konuma çevirir, üst bıçağı kullanır ve bıçak çapını 70 mm alır.
+Örnek: profilde kademe 11 seçili ise makine parça sonu kertmesinden önce revolveri 1. konuma çevirir ve üst bıçağı kullanır; kertme konumunu "kademe 11" satırındaki değerden hesaplar.
 
-| Kademe | Bıçak | Revolver konumu | Çapın girildiği satır |
+| Kademe | Bıçak | Revolver konumu | Değerin girildiği satır |
 | ------ | ----- | --------------- | --------------------- |
 | 11 | Üst | Konum 1 | _Kertme üst bıçak çapı - kademe 11 (mm)_ |
 | 12 | Üst | Konum 2 | _Kertme üst bıçak çapı - kademe 12 (mm)_ |
@@ -96,7 +96,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 
 ### Servis için adımlar
 
-1. **Parametreler > 08_NOTCHING** sayfasında kullanılacak her kademenin **Kertme üst bıçak çapı - kademe N (mm)** (kademe 11–16) veya **Kertme alt bıçak çapı - kademe N (mm)** (kademe 21–26) satırına o konumdaki bıçağın ölçülen gerçek çapını mm olarak yazın. Artı bir değer girin (örneğin 70 veya 140). Bu bir ofset ya da ince ayar değeri değildir. Kullanılmayacak kademe 0 kalabilir.
+1. **Parametreler > 08_NOTCHING** sayfasında kullanılacak her kademenin **Kertme üst bıçak çapı - kademe N (mm)** (kademe 11–16) veya **Kertme alt bıçak çapı - kademe N (mm)** (kademe 21–26) satırına o kademe için kullanılacak değeri yazın. Kullanılmayacak kademe 0 kalabilir.
 2. **Profil Tanımları** sayfasında profil için **Kertme** kutusunu ve **Kertme Kademesi**'ni ayarlayın (aşağıya bakın).
 3. Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.
 4. Profilin **Kertme Kademesi** en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra **Start** butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.
@@ -106,7 +106,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 - Profilin her parçasının iki ucunda da kertme yapılacaksa **Kertme** kutusunu işaretleyin. Bu durumda **Kertme Kademesi** girilmelidir (0 olamaz).
 - **Kertme** kutusu işaretli değilse kertme yalnız iş dosyasında takım 23 (parça başı, `H043`) veya takım 24 (parça sonu, `H044`) kullanılan yerde yapılır. **Kertme Kademesi** bu işlemlerde de bıçağı seçer; bu yüzden kutu işaretli olmasa bile girilmelidir.
 
-> **Uyarı:** Çap değeri 0 ya da eksi (örneğin -2) olan kademe satırda bırakılmamalı ve hiçbir profile yazılmamalıdır. Makine girilen değeri olduğu gibi kullanır ve denetlemez; bıçak çapı kertme konumunun ve bıçak yolunun hesabında kullanılır, bu yüzden yanlış değer kertmeyi yanlış yere veya derinliğe taşır ve çarpma riski oluşur. Revolverli makinede ayrı bir kertme ofseti yoktur; kertme konumu yanlışsa önce girilen çapı gerçek bıçakla karşılaştırın.
+> **Uyarı:** Değeri girilmemiş (0) kademe hiçbir profile yazılmamalıdır. Kademe değeri değiştirildikten sonra ilk kertme düşük hızda ve gözle kontrol edilerek denenmelidir.
 
 ### Revolver nasıl çalışır
 
