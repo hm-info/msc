@@ -34,7 +34,7 @@ Derleme seçenekleri için bkz. PLC devreye alma (sayfanın sonu).
   - _(* Kertme yapılacak profillerdeki maks. genişlik ölçüsü *)_
 - `stKaliciData.fKertmeBicakCap`
   - _(* Kertmedeki büyük bıçağın çap ölçüsü *)_
-  - _(* Revolverli makinede kademe 11–26 ile çalışırken bu değer PLC tarafından kademenin bıçak çapıyla değiştirilir; bkz. Revolverli Makine *)_
+  - _(* Revolverli makinede kademe 11–26 ile çalışırken bu değer yerine kademenin satırındaki değer kullanılır; bkz. Revolverli Makine *)_
 - `stKaliciData.fKertmeTolerans`
   - _(* Kertme işleminden sonra bıçağın profilden kurtulma değeri *)_
 - `stKaliciData.fKertmeMaxVelocity`
@@ -120,7 +120,7 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 
 - Kertmede ön pim kullanılır; arka pim iptaldir (arka pim valf kontrolü ve arka pim piston alarmları devre dışıdır).
-- Kertme ofseti olarak `stKaliciData.fKertmeOffset` yerine bıçak çapı kullanılır.
+- Kertme ofseti (`stKaliciData.fKertmeOffset`) yerine kademenin satırındaki değer kullanılır.
 
 **I.** Kademe kuralları:
 
