@@ -34,7 +34,7 @@ _(* Parameters → Cutting Station *)_
   - _(* Maximum width dimension of the profiles to be end milled *)_
 - `stKaliciData.fKertmeBicakCap`
   - _(* Diameter of the large blade in end milling *)_
-  - _(* On a machine with a revolver, while working with level 11–26, the PLC replaces this value with the blade diameter of the level; see Machine with Revolver *)_
+  - _(* On a machine with a revolver, while working with level 11–26, the value of the level row is used instead of this value; see Machine with Revolver *)_
 - `stKaliciData.fKertmeTolerans`
   - _(* Blade clearance value from the profile after end milling operation *)_
 - `stKaliciData.fKertmeMaxVelocity`
@@ -120,7 +120,7 @@ The revolver position number 1–6 and the physical order of the blades are chec
 On a machine with a revolver (for the PLC build option see PLC commissioning):
 
 - The front pin is used for end milling; the rear pin is cancelled (rear pin valve control and rear pin piston alarms are disabled).
-- The blade diameter is used as the end milling offset instead of `stKaliciData.fKertmeOffset`.
+- The value of the level row is used instead of the end milling offset (`stKaliciData.fKertmeOffset`).
 
 **I.** Level rules:
 
