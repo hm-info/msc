@@ -14,13 +14,7 @@ pdf: msc-endmilling-settings-en.pdf
 
 **I.** The end milling axis, namely `1K1`, is a homed axis.
 
-**II.** Required options are activated.
-
-_(* PLC → GV_Definitons.exp *)_
-
-- `C_OPTION_END_MILLING` (* End milling option in the machine *)
-- `C_REVERSE_ENDMILLING` (* End milling blade reverse *)
-- `C_ENDMILLING_BLADE_COMPRESS_SENSOR` (* End milling blade compression sensor option *)
+For the build options see PLC commissioning (end of the page).
 
 ## MSC
 
@@ -117,24 +111,18 @@ The revolver position number 1–6 and the physical order of the blades are chec
 
 ### Settings
 
-**I.** The revolver option is activated in the PLC. It is off in the standard.
-
-_(* PLC → GV_Definitons.exp *)_
-
-- `C_CUT_TABLE_REVOLVER_INSTALLED` (* End milling revolver option *)
-
-When the option is on:
+On a machine with a revolver (for the PLC build option see PLC commissioning):
 
 - The front pin is used for end milling; the rear pin is cancelled (rear pin valve control and rear pin piston alarms are disabled).
 - The blade diameter is used as the end milling offset instead of `stKaliciData.fKertmeOffset`.
 
-**II.** Step rules:
+**I.** Step rules:
 
 - On a machine with a revolver, the step must be one of the values in the table above; other values (1, 2, 17, 27, etc.) are invalid.
 - In a profile with the end milling column selected, the step cannot be 0 (alarm 6083).
 - Even if the end milling column is not selected, a step must be entered for a profile that is end milled with tool 23 / 24 (`H043` / `H044`). On a machine with a revolver, if the step is left at 0, the job gives alarm 6087 / 6088 while running.
 
-**III.** Related alarms:
+**II.** Related alarms:
 
 | Alarm | Text                                                    | Meaning                                                                                   |
 | ----- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -142,3 +130,14 @@ When the option is on:
 | 6087  | Error Occurred During Front Notching !                  | Error in part-start end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
 | 6088  | Error Occurred During Rear Notching !                   | Error in part-end end milling. On a machine with a revolver, an invalid step also gives this alarm; check the step and restart the job. |
 | 6127  | Table Positioning Revolver Could Not Reach Target Position ! | The revolver did not reach the target position. Check the relevant sensor or the air supply. |
+
+## PLC commissioning (for engineers)
+
+**I.** Required options are activated.
+
+_(* PLC → GV_Definitons.exp *)_
+
+- `C_OPTION_END_MILLING` (* End milling option in the machine *)
+- `C_REVERSE_ENDMILLING` (* End milling blade reverse *)
+- `C_ENDMILLING_BLADE_COMPRESS_SENSOR` (* End milling blade compression sensor option *)
+- `C_CUT_TABLE_REVOLVER_INSTALLED` (* End milling revolver option; off in the standard, turned on only on a machine with a revolver *)

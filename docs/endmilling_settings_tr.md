@@ -14,13 +14,7 @@ pdf: msc-endmilling-settings-tr.pdf
 
 **I.** Kertme ekseni yani `1K1` home yapılı bir eksendir.
 
-**II.** Gerekli opsiyonlar aktif edilir.
-
-_(* PLC → GV_Definitons.exp *)_
-
-- `C_OPTION_END_MILLING` (* Makinede kertme opsiyonu *)
-- `C_REVERSE_ENDMILLING` (* Kertme bıçağı ters *)
-- `C_ENDMILLING_BLADE_COMPRESS_SENSOR` (* Kertme bıçak sıkıştırma sensor opsiyonu *)
+Derleme seçenekleri için bkz. PLC devreye alma (sayfanın sonu).
 
 ## MSC
 
@@ -117,24 +111,18 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 
 ### Ayarlar
 
-**I.** PLC'de revolver opsiyonu aktif edilir. Standartta kapalıdır.
-
-_(* PLC → GV_Definitons.exp *)_
-
-- `C_CUT_TABLE_REVOLVER_INSTALLED` (* Kertme revolver opsiyonu *)
-
-Opsiyon açıkken:
+Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 
 - Kertmede ön pim kullanılır; arka pim iptaldir (arka pim valf kontrolü ve arka pim piston alarmları devre dışıdır).
 - Kertme ofseti olarak `stKaliciData.fKertmeOffset` yerine bıçak çapı kullanılır.
 
-**II.** Kademe kuralları:
+**I.** Kademe kuralları:
 
 - Revolverli makinede kademe yukarıdaki tablodaki değerlerden biri olmalıdır; başka değerler (1, 2, 17, 27 vb.) geçersizdir.
 - Kertme sütunu seçili bir profilde kademe 0 olamaz (alarm 6083).
 - Kertme sütunu seçili olmasa bile takım 23 / 24 (`H043` / `H044`) ile uç kertme yapılan profilde kademe girilmelidir. Revolverli makinede kademe 0 bırakılırsa iş sırasında alarm 6087 / 6088 verir.
 
-**III.** İlgili alarmlar:
+**II.** İlgili alarmlar:
 
 | Alarm | Metin                                                  | Anlamı                                                                                  |
 | ----- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -142,3 +130,14 @@ Opsiyon açıkken:
 | 6087  | Parça Başı Kertme Yapılırken Hata Oluştu !             | Parça başı kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin. |
 | 6088  | Parça Sonu Kertme Yapılırken Hata Oluştu !             | Parça sonu kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin. |
 | 6127  | Tabla Konum Revolveri Hedef Pozisyona Ulaşamadı !      | Revolver hedef konuma gelmedi. İlgili sensörü veya hava beslemesini kontrol edin.         |
+
+## PLC devreye alma (mühendis için)
+
+**I.** Gerekli opsiyonlar aktif edilir.
+
+_(* PLC → GV_Definitons.exp *)_
+
+- `C_OPTION_END_MILLING` (* Makinede kertme opsiyonu *)
+- `C_REVERSE_ENDMILLING` (* Kertme bıçağı ters *)
+- `C_ENDMILLING_BLADE_COMPRESS_SENSOR` (* Kertme bıçak sıkıştırma sensor opsiyonu *)
+- `C_CUT_TABLE_REVOLVER_INSTALLED` (* Kertme revolver opsiyonu; standartta kapalıdır, yalnız revolverli makinede açılır *)
