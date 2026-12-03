@@ -38,3 +38,17 @@ Bu sütun aşağı açılan listeden değer alır. Yükleme istasyonundaki bask�
 | 3      | Yükleme istasyonu ??????                          | bProfilDesteklemeAktif            |
 | 4      | Yükleme istasyonu önce profili dikleme aktif olur | bProfilDikmeAktif                 |
 
+
+### Finn Offset (ProfT6)
+
+Bu sütun sayı alır (mm). Profilin parça boyu düzeltmesidir: **+1 parça 1 mm uzun, −1 parça 1 mm kısa** kesilir. Açıdan bağımsızdır, 90° kesimde de uygulanır.
+
+| Sütun | SC220_80 plcvar |
+| ----- | --------------- |
+| ProfT6 (Finn Offset) | `stProfileBoyData.fSpecialPar2` → `fFinnOffset` |
+
+- Değer çubuk yüklenirken okunur; değiştirdikten sonra yeni yüklenen çubukta geçerli olur.
+- Sınır ±5 mm'dir; dışındaki değer uyarı vermeden ±5'e indirilir.
+- Ondalık ayırıcı MSC bilgisayarının bölge ayarına bağlıdır. İngilizce bölge ayarında nokta yazılır (`0.5`); virgül (`0,5`) 5 olarak okunur.
+- Bazı makinelerin dil dosyasında sütun başlığı "Low pressure" / "Düşük basınç" görünür; aynı sütundur.
+- Boy düzeltmesi yalnız bu özelliği içeren PLC sürümünde vardır (`C_FINN_BOY_AYARI`). Eski sürümde değer parça boyunu değiştirmez, açılı kesimde parçalar arasındaki boşluğu artırır. PLC güncellenmeden önce sıfırdan farklı Finn Offset değerleri kontrol edilir; güncellemeden sonra bu profiller o kadar uzun/kısa kesilir.

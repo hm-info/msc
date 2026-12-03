@@ -39,3 +39,17 @@ This column takes values from the drop-down list. It changes the clamping scenar
 | 4      | Loading station profile straightening is activated first | bProfilDikmeAktif                 |
 
 
+
+### Finn Offset (ProfT6)
+
+This column takes a number (mm). It is a length correction for the profile: **+1 makes the part 1 mm longer, −1 makes it 1 mm shorter**. It does not depend on the angle and is applied to 90° cuts as well.
+
+| Column | SC220_80 plcvar |
+| ------ | --------------- |
+| ProfT6 (Finn Offset) | `stProfileBoyData.fSpecialPar2` → `fFinnOffset` |
+
+- The value is read when the bar is loaded; after a change it applies from the next loaded bar.
+- The limit is ±5 mm; a value outside it is reduced to ±5 without a warning.
+- The decimal separator follows the regional setting of the MSC PC. With English regional settings use a point (`0.5`); a comma (`0,5`) is read as 5.
+- On some machines the language file shows the column header as "Low pressure"; it is the same column.
+- The length correction exists only in PLC versions that include this feature (`C_FINN_BOY_AYARI`). In older versions the value does not change the part length; it increases the gap between parts on angled cuts. Before a PLC update, check profiles with a non-zero Finn Offset: after the update they are cut that much longer/shorter.

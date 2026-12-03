@@ -48,6 +48,8 @@ Ekranda ayrı satır yoktur, ayarlanmaz: orta hız (`fKertmeMidVelocity`), kertm
 
 **III.** Profil tanımlarında istenilen profil için **Kertme** kutusu ve **Kertme Kademesi** ayarlanır. Kademe değerleri: revolversiz makinede 1 (üst bıçak) veya 2 (alt bıçak); revolverli makinede 11–16 veya 21–26 _(* bkz. Revolverli Makine *)_.
 
+_(* SC220-80'de aynı sütun (ProfT6) Finn Offset'tir, kertme kademesi değildir; bkz. [Profil Tanımları](profile_definitions_tr.md). *)_
+
 ![image003](_media/endmilling/image003.png)
 _(* Profiller ve Makrolar → Profil Tanımları *)_
 
