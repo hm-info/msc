@@ -45,7 +45,7 @@ _(* Parameters → Cutting Station *)_
 
 ![image001](_media/endmilling/image001.png)
 
-**III.** In profile definitions, the **end milling column** and **end milling level** are selected for the desired profile. Level values: on a machine without a revolver, 1 (upper blade) or 2 (lower blade); on a machine with a revolver, 11–16 or 21–26 _(* see Machine with Revolver *)_.
+**III.** In profile definitions, the **Notch** box and **Notch Level** are set for the desired profile. Level values: on a machine without a revolver, 1 (upper blade) or 2 (lower blade); on a machine with a revolver, 11–16 or 21–26 _(* see Machine with Revolver *)_.
 
 ![image003](_media/endmilling/image003.png)
 _(* Profiles and Macros → Profile Definitions *)_
@@ -72,7 +72,7 @@ On a machine with a revolver on the end milling table, the blade is selected by 
 
 The level number appears in two places.
 
-1. **It is written in the profile definition** (Profiles and Macros → Profile Definitions, "end milling level" column). It tells which blade and which revolver position are used for that profile. The tens digit selects the blade: 1 = upper blade, 2 = lower blade. The ones digit is the revolver position (1–6). So 11 = upper blade, revolver position 1; 21 = lower blade, revolver position 1; 13 = upper blade, revolver position 3.
+1. **It is written in the profile definition** (Profiles and Macros → Profile Definitions, "Notch Level" column). It tells which blade and which revolver position are used for that profile. The tens digit selects the blade: 1 = upper blade, 2 = lower blade. The ones digit is the revolver position (1–6). So 11 = upper blade, revolver position 1; 21 = lower blade, revolver position 1; 13 = upper blade, revolver position 3.
 2. **It has a counterpart in the parameters** (Parameters → 08_NOTCHING, for example the row "Notch upper blade diameter - level 11 (mm)"; `stKaliciData.fKertmeBicakGenislik[11]`). The diameter of the blade at that position is entered here; the machine calculates the end milling position from this diameter.
 
 Example: if level 11 is selected in the profile and the "level 11" row contains 70, before part-end end milling the machine turns the revolver to position 1, uses the upper blade and takes the blade diameter as 70 mm.
@@ -96,12 +96,17 @@ The revolver position number 1–6 and the physical order of the blades are chec
 
 ### Steps for service
 
-1. On **Parameters → 08_NOTCHING**, enter the actual diameter of the blade at that position in the row of each level that will be used. A level that will not be used can stay at 0.
-2. On **Profiles and Macros → Profile Definitions**, select the **end milling column** and the **end milling level** for the profile.
+1. On **Parameters > 08_NOTCHING**, in the row **Notch upper blade diameter - level N (mm)** (levels 11–16) or **Notch lower blade diameter - level N (mm)** (levels 21–26) of each level that will be used, enter the measured actual diameter of the blade at that position in mm. Enter a positive value (for example 70 or 140). This is not an offset or fine-tuning value. A level that will not be used can stay at 0.
+2. On **Profile Definitions**, set the **Notch** box and the **Notch Level** for the profile (see below).
 3. Make a trial cut; check the end milling position and the position the revolver turns to.
-4. If the end milling level of the profile differs from the last confirmed level, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the level defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this level. After the machine is switched on again, the warning also appears once for the first profile that has a level; confirm it in the same way.
+4. If the **Notch Level** of the profile differs from the last confirmed level, warning 6333 appears during feeding; the machine waits and the Start lamp blinks. Check that the blade matching the level defined in the profile is installed (replace the blade if needed), then press and hold the **Start** button for 3 seconds. The warning clears, the machine continues and remembers this level. After the machine is switched on again, the warning also appears once for the first profile that has a level; confirm it in the same way.
 
-> **Warning:** A level whose diameter value is 0 must not be written to any profile. The PLC takes the blade diameter as 0 for this level; the end milling position is calculated wrong by the radius, the end milling is done at the wrong place or depth, and there is a risk of collision.
+**Notch box and Notch Level (Profile Definitions):**
+
+- Tick **Notch** if both ends of every part of the profile are to be end milled. **Notch Level** must then be entered (it cannot be 0).
+- If **Notch** is not ticked, end milling is done only where the job file uses tool 23 (part start, `H043`) or tool 24 (part end, `H044`). **Notch Level** still selects the blade for these operations, so it must be entered in this case too.
+
+> **Warning:** A level whose diameter value is 0 or negative (for example -2) must not be left in the row or written to any profile. The machine uses the entered value as it is and does not check it; the blade diameter is used to calculate the end milling position and the blade travel, so a wrong value moves the end milling to the wrong place or depth and there is a risk of collision. On a machine with a revolver there is no separate end milling offset; if the end milling position is wrong, first check the entered diameter against the actual blade.
 
 ### How the revolver works
 
@@ -120,8 +125,8 @@ On a machine with a revolver (for the PLC build option see PLC commissioning):
 **I.** Level rules:
 
 - On a machine with a revolver, the level must be one of the values in the table above; other values (1, 2, 17, 27, etc.) are invalid.
-- In a profile with the end milling column selected, the level cannot be 0 (alarm 6083).
-- Even if the end milling column is not selected, a level must be entered for a profile that is end milled with tool 23 / 24 (`H043` / `H044`). On a machine with a revolver, if the level is left at 0, the job gives alarm 6087 / 6088 while running.
+- In a profile with the **Notch** box ticked, the level cannot be 0 (alarm 6083).
+- Even if the **Notch** box is not ticked, a level must be entered for a profile that is end milled with tool 23 / 24 (`H043` / `H044`). On a machine with a revolver, if the level is left at 0, the job gives alarm 6087 / 6088 while running.
 
 **II.** Related alarms:
 

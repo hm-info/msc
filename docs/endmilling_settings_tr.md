@@ -45,7 +45,7 @@ Derleme seçenekleri için bkz. PLC devreye alma (sayfanın sonu).
 
 ![image001](_media/endmilling/image001.png)
 
-**III.** Profil tanımlarında istenilen profil için **kertme sütunu** ve **kertme kademesi** seçilir. Kademe değerleri: revolversiz makinede 1 (üst bıçak) veya 2 (alt bıçak); revolverli makinede 11–16 veya 21–26 _(* bkz. Revolverli Makine *)_.
+**III.** Profil tanımlarında istenilen profil için **Kertme** kutusu ve **Kertme Kademesi** ayarlanır. Kademe değerleri: revolversiz makinede 1 (üst bıçak) veya 2 (alt bıçak); revolverli makinede 11–16 veya 21–26 _(* bkz. Revolverli Makine *)_.
 
 ![image003](_media/endmilling/image003.png)
 _(* Profiller ve Makrolar → Profil Tanımları *)_
@@ -72,7 +72,7 @@ Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla
 
 Kademe numarası iki yerde geçer.
 
-1. **Profil tanımında yazılır** (Profiller ve Makrolar → Profil Tanımları, "kertme kademesi" sütunu). O profil için hangi bıçağın ve hangi revolver konumunun kullanılacağını söyler. Onlar basamağı bıçağı belirler: 1 = üst bıçak, 2 = alt bıçak. Birler basamağı revolver konumudur (1–6). Yani 11 = üst bıçak, revolver 1. konum; 21 = alt bıçak, revolver 1. konum; 13 = üst bıçak, revolver 3. konum.
+1. **Profil tanımında yazılır** (Profiller ve Makrolar → Profil Tanımları, "Kertme Kademesi" sütunu). O profil için hangi bıçağın ve hangi revolver konumunun kullanılacağını söyler. Onlar basamağı bıçağı belirler: 1 = üst bıçak, 2 = alt bıçak. Birler basamağı revolver konumudur (1–6). Yani 11 = üst bıçak, revolver 1. konum; 21 = alt bıçak, revolver 1. konum; 13 = üst bıçak, revolver 3. konum.
 2. **Parametrelerde karşılığı vardır** (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; `stKaliciData.fKertmeBicakGenislik[11]`). O konumdaki bıçağın çapı buraya girilir; makine kertme konumunu bu çaptan hesaplar.
 
 Örnek: profilde kademe 11 seçili ve "kademe 11" satırında 70 yazıyorsa, makine parça sonu kertmesinden önce revolveri 1. konuma çevirir, üst bıçağı kullanır ve bıçak çapını 70 mm alır.
@@ -96,12 +96,17 @@ Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kont
 
 ### Servis için adımlar
 
-1. **Parametreler → 08_NOTCHING** sayfasında kullanılacak her kademenin satırına o konumdaki bıçağın gerçek çapını yazın. Kullanılmayacak kademe 0 kalabilir.
-2. **Profiller ve Makrolar → Profil Tanımları** sayfasında profil için **kertme sütununu** ve **kertme kademesini** seçin.
+1. **Parametreler > 08_NOTCHING** sayfasında kullanılacak her kademenin **Kertme üst bıçak çapı - kademe N (mm)** (kademe 11–16) veya **Kertme alt bıçak çapı - kademe N (mm)** (kademe 21–26) satırına o konumdaki bıçağın ölçülen gerçek çapını mm olarak yazın. Artı bir değer girin (örneğin 70 veya 140). Bu bir ofset ya da ince ayar değeri değildir. Kullanılmayacak kademe 0 kalabilir.
+2. **Profil Tanımları** sayfasında profil için **Kertme** kutusunu ve **Kertme Kademesi**'ni ayarlayın (aşağıya bakın).
 3. Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.
-4. Profilin kertme kademesi en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra **Start** butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.
+4. Profilin **Kertme Kademesi** en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra **Start** butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.
 
-> **Uyarı:** Çap değeri 0 olan kademe hiçbir profile yazılmamalıdır. PLC bu kademede bıçak çapını 0 alır; kertme konumu yarıçap kadar yanlış hesaplanır, kertme yanlış yerde veya derinlikte yapılır ve çarpma riski oluşur.
+**Kertme kutusu ve Kertme Kademesi (Profil Tanımları):**
+
+- Profilin her parçasının iki ucunda da kertme yapılacaksa **Kertme** kutusunu işaretleyin. Bu durumda **Kertme Kademesi** girilmelidir (0 olamaz).
+- **Kertme** kutusu işaretli değilse kertme yalnız iş dosyasında takım 23 (parça başı, `H043`) veya takım 24 (parça sonu, `H044`) kullanılan yerde yapılır. **Kertme Kademesi** bu işlemlerde de bıçağı seçer; bu yüzden kutu işaretli olmasa bile girilmelidir.
+
+> **Uyarı:** Çap değeri 0 ya da eksi (örneğin -2) olan kademe satırda bırakılmamalı ve hiçbir profile yazılmamalıdır. Makine girilen değeri olduğu gibi kullanır ve denetlemez; bıçak çapı kertme konumunun ve bıçak yolunun hesabında kullanılır, bu yüzden yanlış değer kertmeyi yanlış yere veya derinliğe taşır ve çarpma riski oluşur. Revolverli makinede ayrı bir kertme ofseti yoktur; kertme konumu yanlışsa önce girilen çapı gerçek bıçakla karşılaştırın.
 
 ### Revolver nasıl çalışır
 
@@ -120,8 +125,8 @@ Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):
 **I.** Kademe kuralları:
 
 - Revolverli makinede kademe yukarıdaki tablodaki değerlerden biri olmalıdır; başka değerler (1, 2, 17, 27 vb.) geçersizdir.
-- Kertme sütunu seçili bir profilde kademe 0 olamaz (alarm 6083).
-- Kertme sütunu seçili olmasa bile takım 23 / 24 (`H043` / `H044`) ile uç kertme yapılan profilde kademe girilmelidir. Revolverli makinede kademe 0 bırakılırsa iş sırasında alarm 6087 / 6088 verir.
+- **Kertme** kutusu işaretli bir profilde kademe 0 olamaz (alarm 6083).
+- **Kertme** kutusu işaretli olmasa bile takım 23 / 24 (`H043` / `H044`) ile uç kertme yapılan profilde kademe girilmelidir. Revolverli makinede kademe 0 bırakılırsa iş sırasında alarm 6087 / 6088 verir.
 
 **II.** İlgili alarmlar:
 
