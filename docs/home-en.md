@@ -36,7 +36,7 @@ hide:
   </a>
   <a class="guide-card" href="endmilling_settings_en.html">
     <span class="guide-card__label">Machine settings · End milling</span>
-    <h2>End milling settings</h2>
+    <h2>End milling settings (NR241 / NR242)</h2>
     <p>PLC and MSC settings for end milling operations.</p>
     <span class="guide-card__action">Open guide</span>
   </a>

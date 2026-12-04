@@ -1,14 +1,16 @@
 ---
-title: MSC — End Milling Settings
+title: MSC — End Milling Settings (NR241 / NR242)
 lang: en
 pdf: msc-endmilling-settings-en.pdf
 ---
 
-# End Milling Settings
+# End Milling Settings (NR241 / NR242)
 
 <div class="document-tools" markdown="1">
 [Türkçe](endmilling_settings_tr.md) · **[Download PDF](downloads/msc-endmilling-settings-en.pdf)**
 </div>
+
+> This page is for **NR241 and NR242**. For SC220-80 end milling settings, see [SC220-80 end milling calibration](https://hm-info.github.io/sc220-80/endmilling_calibration_en.html).
 
 ## PLC
 

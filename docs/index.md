@@ -36,7 +36,7 @@ hide:
   </a>
   <a class="guide-card" href="endmilling_settings_tr.html">
     <span class="guide-card__label">Makine ayarları · Kertme</span>
-    <h2>Kertme ayarları</h2>
+    <h2>Kertme ayarları (NR241 / NR242)</h2>
     <p>Kertme işlemi için PLC ve MSC ayarlarının açıklamaları.</p>
     <span class="guide-card__action">Rehberi aç</span>
   </a>

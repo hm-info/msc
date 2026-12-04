@@ -26,7 +26,7 @@ nav:
       - Makine Ayarları:
           - Profil Tanımları: profile_definitions_tr.md
           - Makro Eşleştirme: macro_mapping_tr.md
-          - Kertme Ayarları: endmilling_settings_tr.md
+          - Kertme Ayarları (NR241 / NR242): endmilling_settings_tr.md
   - English:
       - Getting Started: home-en.md
       - Job Files:
@@ -35,7 +35,7 @@ nav:
       - Machine Settings:
           - Profile Definitions: profile_definitions_en.md
           - Macro Mapping: macro_mapping_en.md
-          - End Milling Settings: endmilling_settings_en.md
+          - End Milling Settings (NR241 / NR242): endmilling_settings_en.md
 
 use_directory_urls: false
 

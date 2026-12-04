@@ -1,14 +1,16 @@
 ---
-title: MSC — Kertme Ayarları
+title: MSC — Kertme Ayarları (NR241 / NR242)
 lang: tr
 pdf: msc-endmilling-settings-tr.pdf
 ---
 
-# Kertme Ayarları
+# Kertme Ayarları (NR241 / NR242)
 
 <div class="document-tools" markdown="1">
 [English](endmilling_settings_en.md) · **[PDF indir](downloads/msc-endmilling-settings-tr.pdf)**
 </div>
+
+> Bu sayfa **NR241 ve NR242** içindir. SC220-80 kertme ayarları için [SC220-80 kertme kalibrasyonu](https://hm-info.github.io/sc220-80/endmilling_calibration_tr.html) sayfasına bakın.
 
 ## PLC
 
