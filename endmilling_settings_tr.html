@@ -1,0 +1,1076 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="MSC arayüzü kullanan makineler için iş dosyaları, profil, makro eşleştirme ve kertme ayarları">
+      
+      
+      
+        <link rel="canonical" href="https://hm-info.github.io/msc/endmilling_settings_tr.html">
+      
+      
+        <link rel="prev" href="macro_mapping_tr.html">
+      
+      
+      
+        
+          <link rel="alternate" href="endmilling_settings_tr.html" hreflang="tr">
+        
+          <link rel="alternate" href="endmilling_settings_en.html" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>MSC — Kertme Ayarları (NR241 / NR242) - MSC Kullanım Rehberi</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/guide.css">
+    
+      <link rel="stylesheet" href="stylesheets/downloads.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kertme-ayarlar-nr241-nr242" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="index.html" title="MSC Kullanım Rehberi" class="md-header__button md-logo" aria-label="MSC Kullanım Rehberi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MSC Kullanım Rehberi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MSC — Kertme Ayarları (NR241 / NR242)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="guide-language" aria-label="Dil seçimi">
+  
+    <a href="endmilling_settings_tr.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+  
+    <a href="endmilling_settings_en.html" lang="en" hreflang="en">English</a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="MSC Kullanım Rehberi" class="md-nav__button md-logo" aria-label="MSC Kullanım Rehberi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MSC Kullanım Rehberi
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlangıç
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    İş dosyaları
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    İş dosyaları
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nr_job_file_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NR241 / NR242 / NR210
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sc220_job_file_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC220-40 / SC220-80
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makine ayarları
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Makine ayarları
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="profile_definitions_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil tanımları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="macro_mapping_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makro eşleştirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kertme ayarları
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="endmilling_settings_tr.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kertme ayarları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#msc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MSC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revolverli-makine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revolverli Makine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revolverli Makine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kademe-numaras-ne-demek-ornek-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kademe numarası ne demek? (örnek: 11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servis-icin-admlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servis için adımlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revolver-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revolver nasıl çalışır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ayarlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ayarlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plc-devreye-alma-muhendis-icin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PLC devreye alma (mühendis için)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PLC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#msc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MSC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revolverli-makine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revolverli Makine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Revolverli Makine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kademe-numaras-ne-demek-ornek-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kademe numarası ne demek? (örnek: 11)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servis-icin-admlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servis için adımlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revolver-nasl-calsr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revolver nasıl çalışır
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ayarlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ayarlar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plc-devreye-alma-muhendis-icin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PLC devreye alma (mühendis için)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kertme-ayarlar-nr241-nr242">Kertme Ayarları (NR241 / NR242)</h1>
+<div class="document-tools">
+<p><a href="endmilling_settings_en.html">English</a> · <strong><a href="downloads/msc-endmilling-settings-tr.pdf">PDF indir</a></strong></p>
+</div>
+<blockquote>
+<p>Bu sayfa <strong>NR241 ve NR242</strong> içindir. SC220-80 kertme ayarları için <a href="https://hm-info.github.io/sc220-80/endmilling_calibration_tr.html">SC220-80 kertme kalibrasyonu</a> sayfasına bakın.</p>
+</blockquote>
+<h2 id="plc">PLC</h2>
+<p><strong>I.</strong> Kertme ekseni yani <code>1K1</code> home yapılı bir eksendir.</p>
+<p>Derleme seçenekleri için bkz. PLC devreye alma (sayfanın sonu).</p>
+<h2 id="msc">MSC</h2>
+<p><strong>I.</strong> Kertme konumlaması <strong>Parametreler → 08_NOTCHING</strong> sayfasından ayarlanır. Ayarlanan satırlar bunlardır.</p>
+<ul>
+<li><code>stKaliciData.PosLmtMin_1K1</code> — 1K1 ekseni minimum limit pozisyonu (mm)</li>
+<li><code>stKaliciData.PosLmtMax_1K1</code> — 1K1 ekseni maksimum limit pozisyonu (mm)</li>
+<li><em>(* 1K1 yazılım limitleri bu satırlardan gelir. *)</em></li>
+<li><em>(* Bıçak ileri sensörü, eksen minimum limite giderken beklenir. Maksimum limit karşı uçtur. *)</em></li>
+<li><code>stKaliciData.KertmeEkseniHomePoz</code> — Kertme ekseni home pozisyonu (mm)</li>
+<li><code>stKaliciData.KertmeBicakKilitPoz</code> — Kertme ekseni park ve bıçak kilit pozisyonu (mm)</li>
+<li><em>(* Kertme bitince bıçak bu konuma park eder. *)</em></li>
+<li><code>stKaliciData.fKertmeOffset</code> — Kertme tool X offset değeri (mm)</li>
+<li><em>(* Revolversiz makinede profilin X kaymasıdır: kesim konumuna bu değer eklenir. *)</em></li>
+<li><em>(* Revolverli makinede bu satır kullanılmaz. X kayması, seçilen kademenin bıçak çapıdır; bkz. Revolverli Makine. *)</em></li>
+<li><code>stKaliciData.fKertmeBicakGenislik[11]</code> … <code>[16]</code> ve <code>[21]</code> … <code>[26]</code> — Kertme üst/alt bıçak çapı - kademe N (mm)</li>
+<li><em>(* Ekran adı çaptır. Revolverli makinede bu satır kertme yerinin ince ayarıdır; ölçülen bıçak çapı (70, 140 gibi) yazılmaz. *)</em></li>
+<li><em>(* Sayının kendisi kesim konumuna eklenir. 70 veya 140 yazılırsa profil o kadar kayar ve parça başı kertme yanlış yerde yapılır. *)</em></li>
+<li><em>(* Sayının yarısı 1K1 yavaşlama noktasına eklenir. Üstüne sabit 10 mm vardır. −2 yazılırsa yavaşlama profil genişliği + 9 mm'de kalır: bıçak profile maksimum hızla dalar ve profilden çıkmadan hızlı hıza geçer. Kertme öncesi X0 geri çekilmesi kesim konumu + 49 mm olur. *)</em></li>
+<li><em>(* 0, X kaymasını atlar. Kullanılmayacak kademe 0 kalır ve profile yazılmaz. *)</em></li>
+<li><code>stKaliciData.fKertmeMaxVelocity</code> — Parça Başı Kertme Maksimum Hız (mm/s)</li>
+<li><em>(* K1 hızlı hızı. Parça başı ve parça sonu kertmede kullanılır. *)</em></li>
+<li><code>stKaliciData.fKertmeSlowVelocity</code> — Parça Başı Kertme Yavaş Hız (mm/s)</li>
+<li><em>(* K1 kesim hızı. Parça başı ve parça sonu kertmede kullanılır. *)</em></li>
+</ul>
+<p>Ekranda ayrı satır yoktur, ayarlanmaz: orta hız (<code>fKertmeMidVelocity</code>), kertme merkez pozisyonu (<code>fKertmeCenterPosition</code>), kertme toleransı (<code>fKertmeTolerans</code>), profil genişliği (<code>fKertmeProfilGenislik</code>). <code>fKertmeTolerans</code> 1K1 hesabına girmez; yavaşlama payı sabit 10 mm'dir. Tek bir <code>fKertmeBicakCap</code> satırı da yoktur; içteki çap bu kademe satırından dolar ve aynı sayı X kayması olur.</p>
+<p><strong>II.</strong> <code>Tool23</code> ve <code>Tool24</code> takım sayfasında yok ise database eklenir. <em>(* Master → DBMaster.mdb *)</em></p>
+<p><img alt="image001" src="_media/endmilling/image001.png" /></p>
+<p><strong>III.</strong> Profil tanımlarında istenilen profil için <strong>Kertme</strong> kutusu ve <strong>Kertme Kademesi</strong> ayarlanır. Kademe değerleri: revolversiz makinede 1 (üst bıçak) veya 2 (alt bıçak); revolverli makinede 11–16 veya 21–26 <em>(* bkz. Revolverli Makine *)</em>.</p>
+<p><em>(* SC220-80'de aynı sütun (ProfT6) Finn Offset'tir, kertme kademesi değildir; bkz. <a href="profile_definitions_tr.html">Profil Tanımları</a>. *)</em></p>
+<p><img alt="image003" src="_media/endmilling/image003.png" />
+<em>(* Profiller ve Makrolar → Profil Tanımları *)</em></p>
+<p><strong>IV.</strong> Kertme makroları tanımlanır. Parça başı için <code>Tool23</code>; parça sonu için <code>Tool24</code> seçilir.</p>
+<p><img alt="image005" src="_media/endmilling/image005.png" />
+<em>(* Profiller ve Makrolar → Makro Tanımları *)</em></p>
+<p><strong>V.</strong> Kertme yapılacak profile işlenilecek kertme makroları tanımlanır.</p>
+<p><img alt="image007" src="_media/endmilling/image007.png" />
+<em>(* Profiller ve Makrolar → Profil-Makro Tanımları *)</em></p>
+<p><strong>VI.</strong> İş dosyasında parça başı için <code>H043</code> parça sonu için <code>H044</code> kullanılmalıdır.</p>
+<p><img alt="image009" src="_media/endmilling/image009.png" /></p>
+<h2 id="revolverli-makine">Revolverli Makine</h2>
+<p>Kertme tablasında revolver bulunan makinede bıçak seçimi kademe numarasıyla yapılır ve her kademe için ayrı bir değer girilir.</p>
+<h3 id="kademe-numaras-ne-demek-ornek-11">Kademe numarası ne demek? (örnek: 11)</h3>
+<p>Kademe numarası iki yerde geçer.</p>
+<ol>
+<li><strong>Profil tanımında yazılır</strong> (Profiller ve Makrolar → Profil Tanımları, "Kertme Kademesi" sütunu). O profil için hangi bıçağın ve hangi revolver konumunun kullanılacağını söyler. Onlar basamağı bıçağı belirler: 1 = üst bıçak, 2 = alt bıçak. Birler basamağı revolver konumudur (1–6). Yani 11 = üst bıçak, revolver 1. konum; 21 = alt bıçak, revolver 1. konum; 13 = üst bıçak, revolver 3. konum.</li>
+<li><strong>Parametrelerde karşılığı vardır</strong> (Parametreler → 08_NOTCHING, örneğin "Kertme üst bıçak çapı - kademe 11 (mm)" satırı; <code>stKaliciData.fKertmeBicakGenislik[11]</code>). Satıra ölçülen çap değil, kertme yerinin ince ayarı yazılır (birkaç mm, eksi olabilir). Sayının kendisi profilin X kaymasıdır. "Kertme tool X offset değeri" satırı revolverde kullanılmaz. Sayının yarısı 1K1 yavaşlama noktasına eklenir; sabit pay 10 mm'dir.</li>
+</ol>
+<p>Örnek: profilde kademe 11 ve satırda −2 ise parça sonu kertmesinden önce revolver 1. konuma döner, üst bıçak kullanılır, profil kesim konumundan 2 mm kayar. Yavaşlama noktası profil genişliği + 9 mm'dir. Aynı satıra 70 yazılırsa profil 70 mm kayar.</p>
+<table>
+<thead>
+<tr>
+<th>Kademe</th>
+<th>Bıçak</th>
+<th>Revolver konumu</th>
+<th>Değerin girildiği satır</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>Üst</td>
+<td>Konum 1</td>
+<td><em>Kertme üst bıçak çapı - kademe 11 (mm)</em></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Üst</td>
+<td>Konum 2</td>
+<td><em>Kertme üst bıçak çapı - kademe 12 (mm)</em></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Üst</td>
+<td>Konum 3</td>
+<td><em>Kertme üst bıçak çapı - kademe 13 (mm)</em></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Üst</td>
+<td>Konum 4</td>
+<td><em>Kertme üst bıçak çapı - kademe 14 (mm)</em></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Üst</td>
+<td>Konum 5</td>
+<td><em>Kertme üst bıçak çapı - kademe 15 (mm)</em></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Üst</td>
+<td>Konum 6</td>
+<td><em>Kertme üst bıçak çapı - kademe 16 (mm)</em></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Alt</td>
+<td>Konum 1</td>
+<td><em>Kertme alt bıçak çapı - kademe 21 (mm)</em></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Alt</td>
+<td>Konum 2</td>
+<td><em>Kertme alt bıçak çapı - kademe 22 (mm)</em></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Alt</td>
+<td>Konum 3</td>
+<td><em>Kertme alt bıçak çapı - kademe 23 (mm)</em></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Alt</td>
+<td>Konum 4</td>
+<td><em>Kertme alt bıçak çapı - kademe 24 (mm)</em></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Alt</td>
+<td>Konum 5</td>
+<td><em>Kertme alt bıçak çapı - kademe 25 (mm)</em></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Alt</td>
+<td>Konum 6</td>
+<td><em>Kertme alt bıçak çapı - kademe 26 (mm)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Revolver konum numarası 1–6 ile bıçakların fiziksel sırası makinede kontrol edilir.</p>
+<h3 id="servis-icin-admlar">Servis için adımlar</h3>
+<ol>
+<li><strong>Parametreler &gt; 08_NOTCHING</strong> sayfasında kullanılacak her kademenin <strong>Kertme üst bıçak çapı - kademe N (mm)</strong> (kademe 11–16) veya <strong>Kertme alt bıçak çapı - kademe N (mm)</strong> (kademe 21–26) satırına ölçülen çapı değil, kertme yerinin ince ayarını yazın (birkaç mm, eksi olabilir). 70 veya 140 gibi bir çap profili o kadar kaydırır. Kullanılmayacak kademe 0 kalır ve profile yazılmaz.</li>
+<li><strong>Profil Tanımları</strong> sayfasında profil için <strong>Kertme</strong> kutusunu ve <strong>Kertme Kademesi</strong>'ni ayarlayın (aşağıya bakın).</li>
+<li>Deneme kesimi yapın; kertme konumunu ve revolverin döndüğü konumu kontrol edin.</li>
+<li>Profilin <strong>Kertme Kademesi</strong> en son onaylanan kademeden farklıysa besleme sırasında uyarı 6333 çıkar; makine bekler ve Start lambası yanıp söner. Profilde tanımlı kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra <strong>Start</strong> butonuna 3 saniye basılı tutun. Uyarı kalkar, makine devam eder ve bu kademeyi hatırlar. Makine yeniden açıldıktan sonra kademeli ilk profilde de uyarı bir kez çıkar; aynı şekilde onaylayın.</li>
+</ol>
+<p><strong>Kertme kutusu ve Kertme Kademesi (Profil Tanımları):</strong></p>
+<ul>
+<li>Profilin her parçasının iki ucunda da kertme yapılacaksa <strong>Kertme</strong> kutusunu işaretleyin. Bu durumda <strong>Kertme Kademesi</strong> girilmelidir (0 olamaz).</li>
+<li><strong>Kertme</strong> kutusu işaretli değilse kertme yalnız iş dosyasında takım 23 (parça başı, <code>H043</code>) veya takım 24 (parça sonu, <code>H044</code>) kullanılan yerde yapılır. <strong>Kertme Kademesi</strong> bu işlemlerde de bıçağı seçer; bu yüzden kutu işaretli olmasa bile girilmelidir.</li>
+</ul>
+<blockquote>
+<p><strong>Uyarı:</strong> Ekran adı çaptır; revolverli makinede satır X kaymasıdır. Ölçülen çap yazılmaz, ince ayar yazılır. 0 olan kademe profile yazılmaz. Değer değişince ilk kertme düşük hızda ve gözle kontrol edilir: sayının yarısı 1K1 yavaşlama noktasını da kaydırır, sabit pay 10 mm'dir.</p>
+</blockquote>
+<h3 id="revolver-nasl-calsr">Revolver nasıl çalışır</h3>
+<ul>
+<li>Revolver, kesim tablasında 6 konumlu bir dayamadır (kademeli cıvata dizisi). Üst ve alt iki ayrı bıçaktır. Birler basamağı dayama konumudur (1–6), ayrı bir bıçak değildir. 11 ve 21 ikisi de konum 1'dir: biri üst bıçak, biri alt bıçak.</li>
+<li>Revolver yalnız <strong>parça sonu</strong> kertmede önemlidir. Tabla, seçili revolver cıvatası üzerinden ön pime dayanarak durur. Revolverli makinede ön pim kullanılır, arka pim iptaldir.</li>
+<li><strong>Parça başı</strong> kertmede tabla tam açılır; revolver cıvatası hiçbir pime dayanmaz, revolver kullanılmaz.</li>
+<li>Parça sonu kertmede PLC, kertmeden önce revolveri kademenin konumuna çevirir ve revolverin konuma ulaşmasını bekler. Revolver hedef konuma ulaşamazsa alarm 6127 verir.</li>
+</ul>
+<h3 id="ayarlar">Ayarlar</h3>
+<p>Revolverli makinede (PLC derleme seçeneği için bkz. PLC devreye alma):</p>
+<ul>
+<li>Kertmede ön pim kullanılır; arka pim iptaldir (arka pim valf kontrolü ve arka pim piston alarmları devre dışıdır).</li>
+<li>Kertme tool X offset değeri (<code>stKaliciData.fKertmeOffset</code>) revolverde kullanılmaz. Kademe satırındaki sayının kendisi profilin X kayması, yarısı 1K1 yavaşlama payıdır. Sabit ek pay 10 mm'dir. Ölçülen bıçak çapı bu satıra yazılmaz.</li>
+</ul>
+<p><strong>I.</strong> Kademe kuralları:</p>
+<ul>
+<li>Revolverli makinede kademe yukarıdaki tablodaki değerlerden biri olmalıdır; başka değerler (1, 2, 17, 27 vb.) geçersizdir.</li>
+<li><strong>Kertme</strong> kutusu işaretli bir profilde kademe 0 olamaz (alarm 6083).</li>
+<li><strong>Kertme</strong> kutusu işaretli olmasa bile takım 23 / 24 (<code>H043</code> / <code>H044</code>) ile uç kertme yapılan profilde kademe girilmelidir. Revolverli makinede kademe 0 bırakılırsa iş sırasında alarm 6087 / 6088 verir.</li>
+</ul>
+<p><strong>II.</strong> İlgili alarmlar:</p>
+<table>
+<thead>
+<tr>
+<th>Alarm</th>
+<th>Metin</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6083</td>
+<td>Kertme Kademesi Hatalı Konum Tanımlanmış !</td>
+<td>İş başında kademe geçersiz. Profil tanımlarında kademeyi düzeltip işi baştan başlatın.</td>
+</tr>
+<tr>
+<td>6087</td>
+<td>Parça Başı Kertme Yapılırken Hata Oluştu !</td>
+<td>Parça başı kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin.</td>
+</tr>
+<tr>
+<td>6088</td>
+<td>Parça Sonu Kertme Yapılırken Hata Oluştu !</td>
+<td>Parça sonu kertmede hata. Revolverli makinede geçersiz kademe de bu alarmı verir; kademeyi kontrol edip işi baştan verin.</td>
+</tr>
+<tr>
+<td>6127</td>
+<td>Tabla Konum Revolveri Hedef Pozisyona Ulaşamadı !</td>
+<td>Revolver hedef konuma gelmedi. İlgili sensörü veya hava beslemesini kontrol edin.</td>
+</tr>
+<tr>
+<td>6333</td>
+<td>Makinede Takılı Olan Kertme Bıçağı Profilde Tanımlanan İle Uyumsuz !</td>
+<td>Besleme sırasında profilin kertme kademesi en son onaylanan kademeden farklı. Makine bekler, Start lambası yanıp söner. Profildeki kademeye uygun bıçağın takılı olduğunu kontrol edin (gerekirse bıçağı değiştirin), sonra Start butonuna 3 saniye basılı tutun; uyarı kalkar ve makine devam eder.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plc-devreye-alma-muhendis-icin">PLC devreye alma (mühendis için)</h2>
+<p><strong>I.</strong> Gerekli opsiyonlar aktif edilir.</p>
+<p><em>(* PLC → GV_DEFINITIONS.EXP *)</em></p>
+<ul>
+<li><code>C_OPTION_END_MILLING</code> (* Makinede kertme opsiyonu *)</li>
+<li><code>C_REVERSE_ENDMILLING</code> (* Kertme bıçağı ters *)</li>
+<li><code>C_ENDMILLING_BLADE_COMPRESS_SENSOR</code> (* Kertme bıçak sıkıştırma sensor opsiyonu *)</li>
+<li><code>C_CUT_TABLE_REVOLVER_INSTALLED</code> (* Kertme revolver opsiyonu; standartta kapalıdır, yalnız revolverli makinede açılır *)</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.expand", "navigation.top", "search.highlight"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
