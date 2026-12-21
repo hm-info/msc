@@ -107,12 +107,15 @@ Baştaki sıfırları koruyun: Tool `52`, konum `3000` değil `03000` yazılır.
 | Tool | İşlem |
 |---|---|
 | `01`–`10` | Freze |
+| `20` | Testere kesim (kesim istasyonu) |
 | `41`, `42` | Conta kertme |
 | `43` | Parça başı orta kayıt kertme |
 | `44` | Parça sonu orta kayıt kertme |
 | `51` | Üçlü delme |
 | `52` | Vidalama |
 | `53` | Kasa montaj deliği |
+
+`20`–`29` aralığındaki Tool kodlu işlemler kesim istasyonunda (testere) yürütülür; `SUBS` klasöründeki testere kesim alt programları `D20` kullanır.
 
 ### Örnekler
 
@@ -424,7 +427,7 @@ Bu örnekler makinenin G kod klasörlerinden alınmıştır. Parametre değerler
 2. Çubuk numarası, çubuk içi parça sırası, çubuk / parça boyları ve kesim açılarını kontrol edin.
 3. Profil ve ana profil kodlarının makinede doğru tanımlarla eşleştiğini doğrulayın.
 4. `nccode` bloklarının **12 karakter** olduğunu ve Tool kodunun **2 hane** yazıldığını kontrol edin; baştaki sıfırları koruyun.
-5. Tool kodlarının SC224 tablosuna uyduğunu kontrol edin (`41`–`44` kertme, `51`–`53` delme / vidalama).
+5. Tool kodlarının SC224 tablosuna uyduğunu kontrol edin (`20` kesim, `41`–`44` kertme, `51`–`53` delme / vidalama).
 6. Aktarımdan sonra parça listesinde boyları ve işlem görünümünü kontrol edin.
 
 [MSC ana sayfası](index.md) · [Makro Eşleştirme](macro_mapping_tr.md)

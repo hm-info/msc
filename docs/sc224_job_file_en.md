@@ -107,12 +107,15 @@ Keep leading zeros: Tool is `52`, and position `3000` is written `03000`.
 | Tool | Operation |
 |---|---|
 | `01`–`10` | Milling |
+| `20` | Saw cutting (cutting station) |
 | `41`, `42` | Gasket notching |
 | `43` | Mullion notching at the start of the part |
 | `44` | Mullion notching at the end of the part |
 | `51` | Triple drilling |
 | `52` | Screwing |
 | `53` | Frame mounting hole |
+
+Operations with a Tool code in the `20`–`29` range are executed at the cutting station (saw); the saw cutting subprograms in the `SUBS` folder use `D20`.
 
 ### Examples
 
@@ -424,7 +427,7 @@ Customer, order and profile values in the example are fictitious. The separator 
 2. Check bar numbers, part sequence within each bar, bar / part lengths and cutting angles.
 3. Verify that the profile and main profile codes match the correct definitions on the machine.
 4. Check that `nccode` blocks are **12 characters** and the Tool code is written with **2 digits**; keep leading zeros.
-5. Check that the tool codes match the SC224 table (`41`–`44` notching, `51`–`53` drilling / screwing).
+5. Check that the tool codes match the SC224 table (`20` cutting, `41`–`44` notching, `51`–`53` drilling / screwing).
 6. After importing, check the lengths and operation view in the part list.
 
 [MSC home page](home-en.md) · [Macro Mapping](macro_mapping_en.md)
