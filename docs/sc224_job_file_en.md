@@ -162,7 +162,6 @@ M30
 |---|---|
 | `CNC/SUBM` | Milling macros (Tool 1–4, i.e. `D1`–`D4`) and the `Templates` subfolder |
 | `CNC/SUBS` | Cutting (saw) subprograms (`D20`) |
-| `CNC/SUBS_CuttingWithCylinder` | Cutting subprograms used when cutting is done with the saw cylinder |
 
 ### File naming
 
