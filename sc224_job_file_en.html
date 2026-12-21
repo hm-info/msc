@@ -1,0 +1,1711 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Job files, profile definitions, macro mapping and end milling settings for MSC machines.">
+      
+      
+      
+        <link rel="canonical" href="https://hm-info.github.io/msc/sc224_job_file_en.html">
+      
+      
+        <link rel="prev" href="sc220_job_file_en.html">
+      
+      
+        <link rel="next" href="profile_definitions_en.html">
+      
+      
+        
+          <link rel="alternate" href="sc224_job_file_tr.html" hreflang="tr">
+        
+          <link rel="alternate" href="sc224_job_file_en.html" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>SC224 — Job File Guide - MSC User Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/guide.css">
+    
+      <link rel="stylesheet" href="stylesheets/downloads.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sc224-job-file-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="home-en.html" title="MSC User Guide" class="md-header__button md-logo" aria-label="MSC User Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MSC User Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SC224 — Job File Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="guide-language" aria-label="Language">
+  
+    <a href="sc224_job_file_tr.html" lang="tr" hreflang="tr">Türkçe</a>
+  
+    <a href="sc224_job_file_en.html" lang="en" hreflang="en" aria-current="page">English</a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="home-en.html" title="MSC User Guide" class="md-nav__button md-logo" aria-label="MSC User Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MSC User Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="home-en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Job files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nr_job_file_en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NR241 / NR242 / NR210
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sc220_job_file_en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC220-40 / SC220-80
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC224
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="sc224_job_file_en.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC224
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#file-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bar-and-part-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bar and part sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#length-and-angle-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Length and angle notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nccode-operation-macro-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nccode — operation / macro field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sc224-tool-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SC224 tool codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SC224 tool codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macro-g-code-subprograms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Macro G-code subprograms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Macro G-code subprograms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-1-single-shape-straight-plunge-l10101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1 — single-shape straight plunge (L10101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-rectangular-pocket-l40101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2 — rectangular pocket (L40101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-three-circles-multi-shape-l30101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3 — three circles, multi-shape (L30101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saw-cutting-subprograms-subs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saw cutting subprograms (SUBS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Machine settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="profile_definitions_en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profile definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="macro_mapping_en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Macro mapping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="endmilling_settings_en.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End milling settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#file-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bar-and-part-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bar and part sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#length-and-angle-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Length and angle notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nccode-operation-macro-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nccode — operation / macro field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sc224-tool-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SC224 tool codes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SC224 tool codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#macro-g-code-subprograms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Macro G-code subprograms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Macro G-code subprograms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#file-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-1-single-shape-straight-plunge-l10101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1 — single-shape straight plunge (L10101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-2-rectangular-pocket-l40101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 2 — rectangular pocket (L40101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-3-three-circles-multi-shape-l30101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 3 — three circles, multi-shape (L30101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saw-cutting-subprograms-subs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saw cutting subprograms (SUBS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-importing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before importing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sc224-job-file-guide">SC224 — Job File Guide</h1>
+<div class="document-tools">
+<p><a href="sc224_job_file_tr.html">Türkçe</a> · <strong><a href="downloads/msc-sc224-job-file-en.pdf">Download PDF</a></strong></p>
+</div>
+<p>This guide describes the job file of the <strong>SC224 with the MSC interface</strong> (the machine with the DV411 screwing station). Each data row represents one part to be cut; rows with the same bar number represent parts produced from the same bar. Milling, notching, drilling and screwing operations are carried in the <code>nccode</code> field as <strong>12-character blocks</strong>.</p>
+<h2 id="file-fields">File fields</h2>
+<p>The file has <strong>30 columns</strong>:</p>
+<pre><code class="language-text">id;ksn;ksnbar;ktn;ktnbar;l;r;code;info;width;height;trolley;box;orientation;reinf;reinfbar;pos;prono;offno;agent;customer;date;nccode;isfix;colorcode;colorinfo;mainprofile;subcust;image;DATA1
+</code></pre>
+<p>MSC reads columns by their <strong>header name</strong>; do not rename the columns. The <code>;</code> separator is tried first; if the file cannot be read, <code>,</code> is tried. When a value is empty, preserve its column position rather than shifting later values to the left. Which label and order-information fields are used depends on the label configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Part identifier; increases through the job file.</td>
+</tr>
+<tr>
+<td><code>ksn</code></td>
+<td>Bar number. Rows sharing the same value are cut from the same bar.</td>
+</tr>
+<tr>
+<td><code>ksnbar</code></td>
+<td>Bar length. The last digit is the decimal place: <code>60000</code> = <strong>6000.0 mm</strong>.</td>
+</tr>
+<tr>
+<td><code>ktn</code></td>
+<td>Part sequence within the same bar.</td>
+</tr>
+<tr>
+<td><code>ktnbar</code></td>
+<td>Cut part length. The last digit is the decimal place: <code>25000</code> = <strong>2500.0 mm</strong>.</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>Cutting angle at the start of the part (example: <code>45</code>).</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Cutting angle at the end of the part (example: <code>135</code>).</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Profile / bar code for the part.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>Profile or bar description.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>Window / frame width.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>Window / frame height.</td>
+</tr>
+<tr>
+<td><code>trolley</code></td>
+<td>Trolley number for the part.</td>
+</tr>
+<tr>
+<td><code>box</code></td>
+<td>Box / compartment number on the trolley.</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>Part location in the frame, such as top, bottom, right or left.</td>
+</tr>
+<tr>
+<td><code>reinf</code></td>
+<td>Reinforcement code.</td>
+</tr>
+<tr>
+<td><code>reinfbar</code></td>
+<td>Reinforcement length.</td>
+</tr>
+<tr>
+<td><code>pos</code></td>
+<td>Window / position number; parts of the same window share the value.</td>
+</tr>
+<tr>
+<td><code>prono</code></td>
+<td>Production number.</td>
+</tr>
+<tr>
+<td><code>offno</code></td>
+<td>Contract number.</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>Dealer / distributor information.</td>
+</tr>
+<tr>
+<td><code>customer</code></td>
+<td>Customer information.</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Date information; check its representation with the system creating the file.</td>
+</tr>
+<tr>
+<td><code>nccode</code></td>
+<td><strong>Machining / macro information.</strong> One or more 12-character operation blocks; details below.</td>
+</tr>
+<tr>
+<td><code>isfix</code></td>
+<td>The example file contains <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>colorcode</code></td>
+<td>Colour code.</td>
+</tr>
+<tr>
+<td><code>colorinfo</code></td>
+<td>Colour description.</td>
+</tr>
+<tr>
+<td><code>mainprofile</code></td>
+<td>Main profile / bar code.</td>
+</tr>
+<tr>
+<td><code>subcust</code></td>
+<td>Additional customer information.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Path to the image printed on the label.</td>
+</tr>
+<tr>
+<td><code>DATA1</code></td>
+<td>Additional information that may be printed on the label.</td>
+</tr>
+</tbody>
+</table>
+<p>This guide does not give a detailed colour-code table; check the colour mapping with the system creating the file.</p>
+<h2 id="bar-and-part-sequence">Bar and part sequence</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>id</code></th>
+<th style="text-align: right;"><code>ksn</code></th>
+<th style="text-align: right;"><code>ktn</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>First part of the first bar</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Second part of the first bar</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>First part of the second bar</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>Second part of the second bar</td>
+</tr>
+</tbody>
+</table>
+<p><code>id</code> identifies the part across the file. <code>ktn</code> identifies its sequence within a bar and restarts when a new bar begins.</p>
+<h2 id="length-and-angle-notation">Length and angle notation</h2>
+<ul>
+<li><code>ksnbar = 60000</code> → <strong>6000.0 mm</strong> bar length.</li>
+<li><code>ktnbar = 25000</code> → <strong>2500.0 mm</strong> part length.</li>
+<li><code>l = 45</code>, <code>r = 135</code> → start and end cutting angles, written as a single number.</li>
+</ul>
+<p>The last-digit-is-decimal rule applies to <code>ksnbar</code> and <code>ktnbar</code>. Do not automatically apply the same scale to <code>width</code>, <code>height</code> and <code>reinfbar</code>; check their scale with the system creating the file.</p>
+<h2 id="nccode-operation-macro-field"><code>nccode</code> — operation / macro field</h2>
+<p>Each operation is a <strong>12-character</strong> block. If a part has more than one operation, the blocks are written one after another.</p>
+<pre><code class="language-text">H | 52 | 01 | 01 | 03000
+</code></pre>
+<p>The vertical bars are for explanation only; they are not part of the field.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Character position</th>
+<th style="text-align: right;">Length</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H</code></td>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td>Block start character</td>
+</tr>
+<tr>
+<td><code>52</code></td>
+<td>2–3</td>
+<td style="text-align: right;">2</td>
+<td>Tool code</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>4–5</td>
+<td style="text-align: right;">2</td>
+<td>Operation code</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>6–7</td>
+<td style="text-align: right;">2</td>
+<td>Accessory code</td>
+</tr>
+<tr>
+<td><code>03000</code></td>
+<td>8–12</td>
+<td style="text-align: right;">5</td>
+<td>Operation position; the last digit is the decimal: <strong>300.0 mm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The full block for this example:</p>
+<pre><code class="language-text">H52010103000
+</code></pre>
+<p>Keep leading zeros: Tool is <code>52</code>, and position <code>3000</code> is written <code>03000</code>.</p>
+<h2 id="sc224-tool-codes">SC224 tool codes</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code>–<code>10</code></td>
+<td>Milling</td>
+</tr>
+<tr>
+<td><code>20</code></td>
+<td>Saw cutting (cutting station)</td>
+</tr>
+<tr>
+<td><code>41</code>, <code>42</code></td>
+<td>Gasket notching</td>
+</tr>
+<tr>
+<td><code>43</code></td>
+<td>Mullion notching at the start of the part</td>
+</tr>
+<tr>
+<td><code>44</code></td>
+<td>Mullion notching at the end of the part</td>
+</tr>
+<tr>
+<td><code>51</code></td>
+<td>Triple drilling</td>
+</tr>
+<tr>
+<td><code>52</code></td>
+<td>Screwing</td>
+</tr>
+<tr>
+<td><code>53</code></td>
+<td>Frame mounting hole</td>
+</tr>
+</tbody>
+</table>
+<p>Operations with a Tool code in the <code>20</code>–<code>29</code> range are executed at the cutting station (saw); the saw cutting subprograms in the <code>SUBS</code> folder use <code>D20</code>.</p>
+<h3 id="examples">Examples</h3>
+<p>Milling, two operations:</p>
+<pre><code class="language-text">H01010105000H02010110000
+</code></pre>
+<p>Gasket notching (<code>41</code>) and mullion notching at the start of the part (<code>43</code>):</p>
+<pre><code class="language-text">H41010100000H43010100000
+</code></pre>
+<p>Screwing (<code>52</code>) and triple drilling (<code>51</code>):</p>
+<pre><code class="language-text">H52010103000H51010108000
+</code></pre>
+<p>Frame mounting hole (<code>53</code>):</p>
+<pre><code class="language-text">H53010105000
+</code></pre>
+<p>Every block is 12 characters; blocks are split at the <code>H</code> character, so <code>H</code> must not appear inside a block.</p>
+<p>If a block is shorter than 12 characters or contains non-numeric characters, MSC cannot read <strong>any operation</strong> of that part. The operations will be missing even if the cutting lengths are correct.</p>
+<p><strong>The operation and accessory codes (<code>01</code> / <code>01</code>) and the positions in the examples above are illustrative.</strong> They are not a universal operation list for every profile. Check what each operation code means on your machine together with <a href="macro_mapping_en.html">Macro Mapping</a> and the profile's operation definitions.</p>
+<h2 id="macro-g-code-subprograms">Macro G-code subprograms</h2>
+<p>Macro operations run from G-code subprograms in the machine's <code>CNC</code> folder. The main programs <code>ProgMilling.nc</code> and <code>ProgSaw.nc</code> only call the subprogram named in parameter <code>R1</code>:</p>
+<pre><code class="language-text">L=R1
+M30
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CNC/SUBM</code></td>
+<td>Milling macros (Tool 1–4, i.e. <code>D1</code>–<code>D4</code>) and the <code>Templates</code> subfolder</td>
+</tr>
+<tr>
+<td><code>CNC/SUBS</code></td>
+<td>Cutting (saw) subprograms (<code>D20</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file-naming">File naming</h3>
+<p><code>SUBM</code> file names are <code>L</code> + tool number + operation code + accessory code. As a general rule, the tool selection (<code>D…</code>) on the second line of the file matches the first digit of the name.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Tool</th>
+<th>Operation</th>
+<th>Accessory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L10101.nc</code></td>
+<td><code>D1</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L20101.nc</code></td>
+<td><code>D2</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L30101.nc</code></td>
+<td><code>D3</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L40101.nc</code></td>
+<td><code>D4</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>SUBM/Templates</code> folder contains templates you can use as a starting point: <code>CIRCLE_0_DEGREE</code>, <code>CIRCLE_180_DEGREE</code>, <code>DRAINAGE_45_DEGREE</code>, <code>HOLE_0_DEGREE</code>, <code>HOLE_180_DEGREE</code>, <code>RECTANGLE_180_DEGREE</code>, <code>TRIPLE_CIRCLE_180_DEGREE</code>.</p>
+<h3 id="r-parameters">R parameters</h3>
+<p>The following parameters are defined at the start of each subprogram. <code>R1</code>–<code>R8</code> are not assigned in the file; they are listed as comments and supplied from outside when the macro is called. <code>R9</code> and the shape parameters (<code>R10</code> onward) are assigned fixed values in the file.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R1</code></td>
+<td>Subprogram name</td>
+</tr>
+<tr>
+<td><code>R3</code></td>
+<td>Tool radius</td>
+</tr>
+<tr>
+<td><code>R5</code> / <code>R6</code> / <code>R7</code></td>
+<td>Macro X / Y / Z start position</td>
+</tr>
+<tr>
+<td><code>R8</code></td>
+<td>Macro angle (<code>Q1</code>, C axis)</td>
+</tr>
+<tr>
+<td><code>R9</code></td>
+<td>Total macro length (on the X axis)</td>
+</tr>
+<tr>
+<td><code>R80</code></td>
+<td>If <code>1</code>, exit the code after the R parameters have been read</td>
+</tr>
+</tbody>
+</table>
+<p>Each shape has a block of eight parameters. Shape 1 uses <code>R10</code>–<code>R18</code>, shape 2 uses <code>R20</code>–<code>R28</code>, shape 3 uses <code>R30</code>–<code>R38</code>. In the table below <code>X</code> is the shape number; for example <code>R10</code> is the operation length of shape 1.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RX0</code></td>
+<td>Operation length (channel length)</td>
+</tr>
+<tr>
+<td><code>RX1</code></td>
+<td>Operation height / width</td>
+</tr>
+<tr>
+<td><code>RX2</code></td>
+<td>Operation diameter (for a circle)</td>
+</tr>
+<tr>
+<td><code>RX3</code></td>
+<td>Operation depth</td>
+</tr>
+<tr>
+<td><code>RX5</code></td>
+<td>X start position (except shape 1)</td>
+</tr>
+<tr>
+<td><code>RX7</code></td>
+<td>Operation speed, high</td>
+</tr>
+<tr>
+<td><code>RX8</code></td>
+<td>Operation speed, low</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>@122 R80 K1 K5000</code> line in the files jumps to line <code>N5000</code> (<code>M17</code>, end of the subprogram) when <code>R80 = 1</code>; this is how the machine reads only the parameters. Positioning is done with <code>G00 G90 Q1=R8</code>, <code>X=R5 Z=R7</code> and <code>Y=R6</code>. <code>M15</code> activates the Zimmer brake of the milling C axis (RC1 on the rear channel, RC2 on the front channel).</p>
+<h3 id="example-1-single-shape-straight-plunge-l10101">Example 1 — single-shape straight plunge (<code>L10101</code>)</h3>
+<p>One shape, <code>D1</code>. Operation length 30, depth 10; the Y axis plunges by the depth and retracts:</p>
+<pre><code class="language-text">L10101
+D1
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=30           (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=30      (Operation length)
+R11=0       (Operation heigth)
+R12=0           (Operation diameter)
+R13=10      (Operation depth)
+R15=0           (X begin pos)
+R17=1000        (Operation speed -high)
+R18=300     (Operation speed -low)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0015 M15
+N0020 G00 G90 X=R5 Z=R7
+N0030 G00 G90 Y=R6
+(-----------------------------------------------)
+(------------------- Shape 1 -------------------)
+N0050 G01 G91 F=R17 y=R13
+N0060 G01 G91 F=R17 y=-R13
+N0070 G00 G90 Y=R6
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<h3 id="example-2-rectangular-pocket-l40101">Example 2 — rectangular pocket (<code>L40101</code>)</h3>
+<p><code>D4</code>, operation length 105, height 18, depth 27. Z goes down to depth, X/Y trace the rectangle, Z retracts:</p>
+<pre><code class="language-text">L40101
+D4
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=105      (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=105     (Operation length)
+R11=18      (Operation heigth)
+R12=0           (Operation diameter)
+R13=27      (Operation depth)
+R15=0           (X begin pos)
+R17=1000        (Operation speed -high)
+R18=700     (Operation speed -low)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0020 G00 G90 X=R5+R3 Y=R6 Z=R7
+ (-----------------------------------------------)
+ (------------------- Shape 1 -------------------)
+
+N0050 G01 G91 Z=R13 F=R17
+N0070 G01 G91 Y=R11/2-R3
+N0075 G01 G91 X=R10-R3-R3 F=R18
+N0080 G01 G91 Y=-R11+R3+R3
+N0085 G01 G91 X=-R10+R3+R3
+N0110 G01 G91 Y=R11/2-R3
+N0130 G00 G91 Z=-R13
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<h3 id="example-3-three-circles-multi-shape-l30101">Example 3 — three circles, multi-shape (<code>L30101</code>)</h3>
+<p><code>D3</code>. Each of the three shapes has diameter 10 and depth 35; the X start of shapes 2 and 3 is 21.2. Only shape 1 is shown below:</p>
+<pre><code class="language-text">L30101
+D3
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=53.5         (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=0           (Operation length)
+R11=0       (Operation heigth)
+R12=10      (Operation diameter)
+R13=35      (Operation depth)
+R15=0           (X begin pos)
+R17=2500        (Operation speed -high)
+R18=300     (Operation speed -low)
+    ...  (Shape 2 and Shape 3 have the same structure; R20–R28 and R30–R38)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0020 G00 G90 X=R5+R3 Y=R6 Z=R7
+(-----------------------------------------------)
+(------------------- Shape 1 -------------------)
+N0030 G00 G91 X=R12/2-R3
+N0040 G01 G91 F=R17 Y=R13
+N0050 G18 G03 F=R18
+N0060 X=R12/2-R3 U=R12/2-R3
+N0070 I=-R12/2+R3
+N0080 G00 G91 X=-R12/2+R3
+N0090 G00 G91 Y=-R13
+    ...  (Shape 2 and Shape 3 have the same structure; R20–R28 and R30–R38)
+</code></pre>
+<h3 id="saw-cutting-subprograms-subs">Saw cutting subprograms (<code>SUBS</code>)</h3>
+<p>The subprograms in <code>SUBS</code> cut with the saw and run with <code>D20</code>. They are defined by the Y-axis cutting position (<code>R19</code>) and ground position (<code>R20</code>), the C-axis angle (<code>R8</code>) and speed (<code>R17</code>). File names follow the same rule, <code>L</code> + tool + operation + accessory, but with six digits (<code>L200801</code>).</p>
+<p>The cut is carried out by M commands. What they do in the PLC:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does in the PLC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M71</code></td>
+<td>Runs the saw motor and cuts</td>
+</tr>
+<tr>
+<td><code>M81</code></td>
+<td>Saw returns</td>
+</tr>
+<tr>
+<td><code>M77</code></td>
+<td>Presses the clamps</td>
+</tr>
+<tr>
+<td><code>M87</code></td>
+<td>Releases the clamps and pulls the profile / gripper back</td>
+</tr>
+<tr>
+<td><code>M15</code></td>
+<td>Activates the Zimmer brake of the milling C axis (RC1 on the rear channel, RC2 on the front channel)</td>
+</tr>
+<tr>
+<td><code>M17</code></td>
+<td>End of the subprogram; the PLC only acknowledges it</td>
+</tr>
+</tbody>
+</table>
+<p><code>M70</code> and <code>M80</code> appear in some <code>SUBS</code> files, but this machine's PLC software has no separate handling for these codes.</p>
+<p>Single cut (<code>L200801</code>): the saw goes to the cutting position (<code>M71</code>), cuts, returns (<code>M81</code>) and moves to the ground position:</p>
+<pre><code class="language-text">L200801
+R19=150         (Y Cut Pos)
+R20=-26         (Y Ground Pos)
+(R17=500        (Operation speed -high)
+
+N0010 D20
+N0020 G0 G90 Q1=R8
+N0030 M71
+N0040 G01 G90 F=R17 Y=R19
+N0050 G00 G90 Y=R20
+N0060 M81
+N0070 M17
+</code></pre>
+<p>Two cuts with clamps (<code>L200701</code>): after the first cut the clamps are released and the gripper pulled back (<code>M87</code>), the C axis goes to 135°, the X axis moves by <code>-R5</code>, the clamps are pressed (<code>M77</code>) and the second cut is made:</p>
+<pre><code class="language-text">L200701
+D20
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R17            (Operation speed -high)
+(R80            (Quit g code after assigned R Parameters)
+(Q1:            (C Axis)
+(Y :            (Y1 Axis)
+(R9=0           (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=0           (Operation length)
+R11=0           (Operation heigth)
+R12=0           (Operation diameter)
+R13=10          (Operation depth)
+R15=0           (X begin pos)
+R18=500         (Operation speed -low)
+R19=150         (Y Cut Pos)
+R20=-40         (Y Ground Pos)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8 X
+(-----------------------------------------------)
+N0020 M71
+N0030 G01 G90 F=R17 Y=R19
+N0040 M81
+N0050 G00 G90 Y=R20
+N0060 M87       (BASKILARI BIRAK VE TUTUCU GRIPPER GERI)
+N0070 G00 G90 Q1=135 G91 X=-R5  (C 135 X KESIM POZ)
+N0080 M77       (BASKILARI BAS)
+N0090 M71
+N0100 G01 G90 F=R17 Y=R19
+N0110 M81
+N0120 G00 G90 Y=R20
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<p>These examples are taken from the machine's G-code folders. Parameter values (<code>R10</code>–<code>R20</code>, speeds, depths) vary by profile and machine; use your own machine's G-code in production.</p>
+<h2 id="example-file">Example file</h2>
+<p><a href="downloads/SC224_Job_Example.csv">Download the 30-column SC224 example CSV</a></p>
+<p>Customer, order and profile values in the example are fictitious. The separator is <code>;</code>. Match it to your machine's profile, operation and import settings before production.</p>
+<h2 id="before-importing">Before importing</h2>
+<ol>
+<li>Compare the column headers and the number of fields per row with the example file; empty values must not shift later columns.</li>
+<li>Check bar numbers, part sequence within each bar, bar / part lengths and cutting angles.</li>
+<li>Verify that the profile and main profile codes match the correct definitions on the machine.</li>
+<li>Check that <code>nccode</code> blocks are <strong>12 characters</strong> and the Tool code is written with <strong>2 digits</strong>; keep leading zeros.</li>
+<li>Check that the tool codes match the SC224 table (<code>20</code> cutting, <code>41</code>–<code>44</code> notching, <code>51</code>–<code>53</code> drilling / screwing).</li>
+<li>After importing, check the lengths and operation view in the part list.</li>
+</ol>
+<p><a href="home-en.html">MSC home page</a> · <a href="macro_mapping_en.html">Macro Mapping</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.expand", "navigation.top", "search.highlight"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1711 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="MSC arayüzü kullanan makineler için iş dosyaları, profil, makro eşleştirme ve kertme ayarları">
+      
+      
+      
+        <link rel="canonical" href="https://hm-info.github.io/msc/sc224_job_file_tr.html">
+      
+      
+        <link rel="prev" href="sc220_job_file_tr.html">
+      
+      
+        <link rel="next" href="profile_definitions_tr.html">
+      
+      
+        
+          <link rel="alternate" href="sc224_job_file_tr.html" hreflang="tr">
+        
+          <link rel="alternate" href="sc224_job_file_en.html" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>SC224 — İş Dosyası Rehberi - MSC Kullanım Rehberi</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/guide.css">
+    
+      <link rel="stylesheet" href="stylesheets/downloads.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sc224-is-dosyas-rehberi" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="index.html" title="MSC Kullanım Rehberi" class="md-header__button md-logo" aria-label="MSC Kullanım Rehberi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MSC Kullanım Rehberi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SC224 — İş Dosyası Rehberi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="blue-grey"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="guide-language" aria-label="Dil seçimi">
+  
+    <a href="sc224_job_file_tr.html" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+  
+    <a href="sc224_job_file_en.html" lang="en" hreflang="en">English</a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="MSC Kullanım Rehberi" class="md-nav__button md-logo" aria-label="MSC Kullanım Rehberi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MSC Kullanım Rehberi
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlangıç
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    İş dosyaları
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    İş dosyaları
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="nr_job_file_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NR241 / NR242 / NR210
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sc220_job_file_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC220-40 / SC220-80
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC224
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="sc224_job_file_tr.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SC224
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dosyann-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosyanın alanları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cubuk-ve-parca-sras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çubuk ve parça sırası
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boy-ve-ac-gosterimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boy ve açı gösterimi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nccode-islem-makro-alan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nccode — işlem / makro alanı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sc224-tool-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SC224 tool kodları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SC224 tool kodları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornekler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnekler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#makro-g-kod-alt-programlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Makro G kod alt programları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Makro G kod alt programları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dosya-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosya adı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r-parametreleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R parametreleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1-tek-sekilli-duz-dalma-l10101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1 — tek şekilli düz dalma (L10101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2-dikdortgen-cep-l40101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2 — dikdörtgen cep (L40101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-3-uc-daire-cok-sekilli-l30101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 3 — üç daire, çok şekilli (L30101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testere-kesim-alt-programlar-subs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testere kesim alt programları (SUBS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temsili-dosya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temsili dosya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktarmdan-once-kontrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktarımdan önce kontrol
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makine ayarları
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Makine ayarları
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="profile_definitions_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil tanımları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="macro_mapping_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Makro eşleştirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="endmilling_settings_tr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kertme ayarları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dosyann-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosyanın alanları
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cubuk-ve-parca-sras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Çubuk ve parça sırası
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boy-ve-ac-gosterimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boy ve açı gösterimi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nccode-islem-makro-alan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nccode — işlem / makro alanı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sc224-tool-kodlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SC224 tool kodları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SC224 tool kodları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ornekler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnekler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#makro-g-kod-alt-programlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Makro G kod alt programları
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Makro G kod alt programları">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dosya-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dosya adı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#r-parametreleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R parametreleri
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-1-tek-sekilli-duz-dalma-l10101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 1 — tek şekilli düz dalma (L10101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-2-dikdortgen-cep-l40101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 2 — dikdörtgen cep (L40101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ornek-3-uc-daire-cok-sekilli-l30101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Örnek 3 — üç daire, çok şekilli (L30101)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testere-kesim-alt-programlar-subs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testere kesim alt programları (SUBS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#temsili-dosya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Temsili dosya
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aktarmdan-once-kontrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aktarımdan önce kontrol
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="sc224-is-dosyas-rehberi">SC224 — İş Dosyası Rehberi</h1>
+<div class="document-tools">
+<p><a href="sc224_job_file_en.html">English</a> · <strong><a href="downloads/msc-sc224-job-file-tr.pdf">PDF indir</a></strong></p>
+</div>
+<p>Bu rehber, <strong>MSC arayüzü kullanılan SC224</strong> (DV411 vidalama istasyonlu makine) iş dosyasını açıklar. Her veri satırı bir kesilecek parçayı, aynı çubuk numarasını taşıyan satırlar ise aynı çubuktan üretilecek parçaları temsil eder. Freze, kertme, delme ve vidalama işlemlerinin bilgisi <code>nccode</code> alanında <strong>12 karakterlik bloklarla</strong> taşınır.</p>
+<h2 id="dosyann-alanlar">Dosyanın alanları</h2>
+<p>Dosyada <strong>30 sütun</strong> bulunur:</p>
+<pre><code class="language-text">id;ksn;ksnbar;ktn;ktnbar;l;r;code;info;width;height;trolley;box;orientation;reinf;reinfbar;pos;prono;offno;agent;customer;date;nccode;isfix;colorcode;colorinfo;mainprofile;subcust;image;DATA1
+</code></pre>
+<p>MSC sütunları <strong>başlık adıyla</strong> okur; sütun adlarını değiştirmeyin. Ayırıcı olarak önce <code>;</code> denenir, dosya okunamazsa <code>,</code> denenir. Bir alan boşsa o sütunun yerini koruyun ve sonraki verileri sola kaydırmayın. Etiket ve sipariş bilgisi alanlarının hangilerinin kullanılacağı etiket düzenine bağlıdır.</p>
+<table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Parça kimliği; dosyanın sonuna kadar artan parça numarası.</td>
+</tr>
+<tr>
+<td><code>ksn</code></td>
+<td>Çubuk numarası. Aynı değerli satırlar aynı çubuktan kesilir.</td>
+</tr>
+<tr>
+<td><code>ksnbar</code></td>
+<td>Çubuk boyu. Son hane ondalıktır: <code>60000</code> = <strong>6000,0 mm</strong>.</td>
+</tr>
+<tr>
+<td><code>ktn</code></td>
+<td>Parçanın aynı çubuk içindeki sırası.</td>
+</tr>
+<tr>
+<td><code>ktnbar</code></td>
+<td>Kesilecek parça boyu. Son hane ondalıktır: <code>25000</code> = <strong>2500,0 mm</strong>.</td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td>Parçanın başlangıç kesim açısı (örnek: <code>45</code>).</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Parçanın bitiş kesim açısı (örnek: <code>135</code>).</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Parçanın profil / çubuk kodu.</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>Profil veya çubuk hakkında açıklama.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>Pencere / çerçeve genişliği.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>Pencere / çerçeve yüksekliği.</td>
+</tr>
+<tr>
+<td><code>trolley</code></td>
+<td>Parçanın konulacağı araba numarası.</td>
+</tr>
+<tr>
+<td><code>box</code></td>
+<td>Araba içindeki göz / kutu numarası.</td>
+</tr>
+<tr>
+<td><code>orientation</code></td>
+<td>Parçanın çerçevedeki konumu; örneğin üst, alt, sağ veya sol.</td>
+</tr>
+<tr>
+<td><code>reinf</code></td>
+<td>Destek sacı kodu.</td>
+</tr>
+<tr>
+<td><code>reinfbar</code></td>
+<td>Destek sacı boyu.</td>
+</tr>
+<tr>
+<td><code>pos</code></td>
+<td>Pencere / pozisyon numarası; aynı pencerenin parçaları aynı değeri alır.</td>
+</tr>
+<tr>
+<td><code>prono</code></td>
+<td>Üretim numarası.</td>
+</tr>
+<tr>
+<td><code>offno</code></td>
+<td>Sözleşme numarası.</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>Bayi / dağıtıcı bilgisi.</td>
+</tr>
+<tr>
+<td><code>customer</code></td>
+<td>Müşteri bilgisi.</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>Tarih bilgisi; gösterim biçimini dosyayı hazırlayan sistemle birlikte kontrol edin.</td>
+</tr>
+<tr>
+<td><code>nccode</code></td>
+<td><strong>İşlem / makro bilgisi.</strong> Bir veya birden fazla 12 karakterlik işlem bloğu; ayrıntısı aşağıda.</td>
+</tr>
+<tr>
+<td><code>isfix</code></td>
+<td>Örnek dosyada <code>0</code> yazılır.</td>
+</tr>
+<tr>
+<td><code>colorcode</code></td>
+<td>Renk kodu.</td>
+</tr>
+<tr>
+<td><code>colorinfo</code></td>
+<td>Renk açıklaması.</td>
+</tr>
+<tr>
+<td><code>mainprofile</code></td>
+<td>Ana profil / çubuk kodu.</td>
+</tr>
+<tr>
+<td><code>subcust</code></td>
+<td>İlave müşteri bilgisi.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Etikette basılacak görselin dosya yolu.</td>
+</tr>
+<tr>
+<td><code>DATA1</code></td>
+<td>Etikette basılabilecek ilave bilgi.</td>
+</tr>
+</tbody>
+</table>
+<p>Renk kodlarının anlamı bu rehberde ayrıntılı verilmez; renk tablosunu dosyayı hazırlayan sistemle birlikte kontrol edin.</p>
+<h2 id="cubuk-ve-parca-sras">Çubuk ve parça sırası</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>id</code></th>
+<th style="text-align: right;"><code>ksn</code></th>
+<th style="text-align: right;"><code>ktn</code></th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>Birinci çubuğun birinci parçası</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td>Birinci çubuğun ikinci parçası</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>İkinci çubuğun birinci parçası</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>İkinci çubuğun ikinci parçası</td>
+</tr>
+</tbody>
+</table>
+<p><code>id</code> dosya genelindeki parça numarasıdır. <code>ktn</code>, yeni bir çubuğa geçildiğinde o çubuk içindeki parça sırasını gösterir.</p>
+<h2 id="boy-ve-ac-gosterimi">Boy ve açı gösterimi</h2>
+<ul>
+<li><code>ksnbar = 60000</code> → <strong>6000,0 mm</strong> çubuk boyu.</li>
+<li><code>ktnbar = 25000</code> → <strong>2500,0 mm</strong> parça boyu.</li>
+<li><code>l = 45</code>, <code>r = 135</code> → başlangıç ve bitiş kesim açıları; tek sayı olarak yazılır.</li>
+</ul>
+<p>Son hanenin ondalık olduğu kural <code>ksnbar</code> ve <code>ktnbar</code> için geçerlidir. <code>width</code>, <code>height</code> ve <code>reinfbar</code> alanlarına aynı ölçeği otomatik olarak uygulamayın; bu alanların ölçeğini dosyayı hazırlayan sistemle birlikte kontrol edin.</p>
+<h2 id="nccode-islem-makro-alan"><code>nccode</code> — işlem / makro alanı</h2>
+<p>Her işlem <strong>12 karakterlik</strong> bir bloktur. Aynı parçada birden fazla işlem varsa bloklar art arda yazılır.</p>
+<pre><code class="language-text">H | 52 | 01 | 01 | 03000
+</code></pre>
+<p>Dikey çizgiler yalnız açıklama içindir; gerçek alanda bulunmaz.</p>
+<table>
+<thead>
+<tr>
+<th>Bölüm</th>
+<th>Karakter sırası</th>
+<th style="text-align: right;">Uzunluk</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H</code></td>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td>Blok başlangıç karakteri</td>
+</tr>
+<tr>
+<td><code>52</code></td>
+<td>2–3</td>
+<td style="text-align: right;">2</td>
+<td>Tool kodu</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>4–5</td>
+<td style="text-align: right;">2</td>
+<td>Operasyon kodu</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>6–7</td>
+<td style="text-align: right;">2</td>
+<td>Aksesuar kodu</td>
+</tr>
+<tr>
+<td><code>03000</code></td>
+<td>8–12</td>
+<td style="text-align: right;">5</td>
+<td>İşlem konumu; son hane ondalıktır: <strong>300,0 mm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Bu örneğin tam gösterimi:</p>
+<pre><code class="language-text">H52010103000
+</code></pre>
+<p>Baştaki sıfırları koruyun: Tool <code>52</code>, konum <code>3000</code> değil <code>03000</code> yazılır.</p>
+<h2 id="sc224-tool-kodlar">SC224 tool kodları</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>İşlem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01</code>–<code>10</code></td>
+<td>Freze</td>
+</tr>
+<tr>
+<td><code>20</code></td>
+<td>Testere kesim (kesim istasyonu)</td>
+</tr>
+<tr>
+<td><code>41</code>, <code>42</code></td>
+<td>Conta kertme</td>
+</tr>
+<tr>
+<td><code>43</code></td>
+<td>Parça başı orta kayıt kertme</td>
+</tr>
+<tr>
+<td><code>44</code></td>
+<td>Parça sonu orta kayıt kertme</td>
+</tr>
+<tr>
+<td><code>51</code></td>
+<td>Üçlü delme</td>
+</tr>
+<tr>
+<td><code>52</code></td>
+<td>Vidalama</td>
+</tr>
+<tr>
+<td><code>53</code></td>
+<td>Kasa montaj deliği</td>
+</tr>
+</tbody>
+</table>
+<p><code>20</code>–<code>29</code> aralığındaki Tool kodlu işlemler kesim istasyonunda (testere) yürütülür; <code>SUBS</code> klasöründeki testere kesim alt programları <code>D20</code> kullanır.</p>
+<h3 id="ornekler">Örnekler</h3>
+<p>Freze, iki işlem:</p>
+<pre><code class="language-text">H01010105000H02010110000
+</code></pre>
+<p>Conta kertme (<code>41</code>) ve parça başı orta kayıt kertme (<code>43</code>):</p>
+<pre><code class="language-text">H41010100000H43010100000
+</code></pre>
+<p>Vidalama (<code>52</code>) ve üçlü delme (<code>51</code>):</p>
+<pre><code class="language-text">H52010103000H51010108000
+</code></pre>
+<p>Kasa montaj deliği (<code>53</code>):</p>
+<pre><code class="language-text">H53010105000
+</code></pre>
+<p>Her blok 12 karakterdir; bloklar <code>H</code> karakterinden ayrılır, bu yüzden blok içinde <code>H</code> kullanılmaz.</p>
+<p>Bir blok 12 karakterden kısa veya sayısal olmayan karakter içeriyorsa MSC o parçanın <strong>hiçbir işlemini</strong> okuyamaz. Kesim boyları doğru olsa bile işlemler eksik kalır.</p>
+<p><strong>Operasyon ve aksesuar kodları (<code>01</code> / <code>01</code>) ile konumlar yukarıdaki örneklerde temsilidir.</strong> Bu kodlar her profil için evrensel bir işlem listesi değildir. İşlem kodunun makinedeki karşılığını <a href="macro_mapping_tr.html">Makro Eşleştirme</a> ve profilin işlem tanımlarıyla birlikte kontrol edin.</p>
+<h2 id="makro-g-kod-alt-programlar">Makro G kod alt programları</h2>
+<p>Makro işlemleri makinenin <code>CNC</code> klasöründeki G kod alt programlarıyla yapılır. Ana programlar <code>ProgMilling.nc</code> ve <code>ProgSaw.nc</code> yalnızca <code>R1</code> parametresinde verilen alt programı çağırır:</p>
+<pre><code class="language-text">L=R1
+M30
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Klasör</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CNC/SUBM</code></td>
+<td>Freze makroları (Tool 1–4, yani <code>D1</code>–<code>D4</code>) ve <code>Templates</code> alt klasörü</td>
+</tr>
+<tr>
+<td><code>CNC/SUBS</code></td>
+<td>Kesim (testere) alt programları (<code>D20</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dosya-ad">Dosya adı</h3>
+<p><code>SUBM</code> dosyalarının adı <code>L</code> + araç numarası + operasyon kodu + aksesuar kodudur. Genel olarak dosyanın ikinci satırındaki araç seçimi (<code>D…</code>) adın ilk rakamıyla aynıdır.</p>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Araç</th>
+<th>Operasyon</th>
+<th>Aksesuar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L10101.nc</code></td>
+<td><code>D1</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L20101.nc</code></td>
+<td><code>D2</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L30101.nc</code></td>
+<td><code>D3</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+<tr>
+<td><code>L40101.nc</code></td>
+<td><code>D4</code></td>
+<td><code>01</code></td>
+<td><code>01</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>SUBM/Templates</code> klasöründe başlangıç noktası olarak kullanılabilecek şablonlar bulunur: <code>CIRCLE_0_DEGREE</code>, <code>CIRCLE_180_DEGREE</code>, <code>DRAINAGE_45_DEGREE</code>, <code>HOLE_0_DEGREE</code>, <code>HOLE_180_DEGREE</code>, <code>RECTANGLE_180_DEGREE</code>, <code>TRIPLE_CIRCLE_180_DEGREE</code>.</p>
+<h3 id="r-parametreleri">R parametreleri</h3>
+<p>Alt programların başında şu parametreler tanımlıdır. <code>R1</code>–<code>R8</code> dosyada değer almaz, yorum satırı olarak listelenir ve makro çağrılırken dışarıdan verilir; <code>R9</code> ve şekil parametreleri (<code>R10</code> ve sonrası) dosyada sabit değerle atanır.</p>
+<table>
+<thead>
+<tr>
+<th>Parametre</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R1</code></td>
+<td>Alt G kod adı</td>
+</tr>
+<tr>
+<td><code>R3</code></td>
+<td>Tool yarıçapı</td>
+</tr>
+<tr>
+<td><code>R5</code> / <code>R6</code> / <code>R7</code></td>
+<td>Makro X / Y / Z başlangıç pozisyonu</td>
+</tr>
+<tr>
+<td><code>R8</code></td>
+<td>Makro açısı (<code>Q1</code>, C ekseni)</td>
+</tr>
+<tr>
+<td><code>R9</code></td>
+<td>Toplam makro uzunluğu (X ekseninde)</td>
+</tr>
+<tr>
+<td><code>R80</code></td>
+<td><code>1</code> ise R parametreleri okunduktan sonra koddan çıkılır</td>
+</tr>
+</tbody>
+</table>
+<p>Her şekil için sekiz parametrelik bir blok vardır. Birinci şekil <code>R10</code>–<code>R18</code>, ikinci şekil <code>R20</code>–<code>R28</code>, üçüncü şekil <code>R30</code>–<code>R38</code> kullanır. Aşağıda <code>X</code> şekil numarasıdır; örneğin <code>R10</code> birinci şeklin işlem uzunluğudur.</p>
+<table>
+<thead>
+<tr>
+<th>Parametre</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RX0</code></td>
+<td>İşlem uzunluğu (kanal boyu)</td>
+</tr>
+<tr>
+<td><code>RX1</code></td>
+<td>İşlem yüksekliği / genişliği</td>
+</tr>
+<tr>
+<td><code>RX2</code></td>
+<td>İşlem çapı (daire ise)</td>
+</tr>
+<tr>
+<td><code>RX3</code></td>
+<td>İşlem derinliği</td>
+</tr>
+<tr>
+<td><code>RX5</code></td>
+<td>X başlangıç pozisyonu (1. şekil hariç)</td>
+</tr>
+<tr>
+<td><code>RX7</code></td>
+<td>İşlem hızı, hızlı</td>
+</tr>
+<tr>
+<td><code>RX8</code></td>
+<td>İşlem hızı, yavaş</td>
+</tr>
+</tbody>
+</table>
+<p>Dosyalardaki <code>@122 R80 K1 K5000</code> satırı, <code>R80 = 1</code> olduğunda programı <code>N5000</code> satırına (<code>M17</code>, alt programın sonu) atlatır; makine bu şekilde yalnızca parametreleri okutur. Konumlama <code>G00 G90 Q1=R8</code>, <code>X=R5 Z=R7</code>, <code>Y=R6</code> ile yapılır. <code>M15</code> freze C ekseni Zimmer frenini aktif eder (arka kanalda RC1, ön kanalda RC2).</p>
+<h3 id="ornek-1-tek-sekilli-duz-dalma-l10101">Örnek 1 — tek şekilli düz dalma (<code>L10101</code>)</h3>
+<p>Tek şekil, <code>D1</code>. İşlem uzunluğu 30, derinlik 10; Y ekseni derinlik kadar dalıp geri çıkar:</p>
+<pre><code class="language-text">L10101
+D1
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=30           (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=30      (Operation length)
+R11=0       (Operation heigth)
+R12=0           (Operation diameter)
+R13=10      (Operation depth)
+R15=0           (X begin pos)
+R17=1000        (Operation speed -high)
+R18=300     (Operation speed -low)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0015 M15
+N0020 G00 G90 X=R5 Z=R7
+N0030 G00 G90 Y=R6
+(-----------------------------------------------)
+(------------------- Shape 1 -------------------)
+N0050 G01 G91 F=R17 y=R13
+N0060 G01 G91 F=R17 y=-R13
+N0070 G00 G90 Y=R6
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<h3 id="ornek-2-dikdortgen-cep-l40101">Örnek 2 — dikdörtgen cep (<code>L40101</code>)</h3>
+<p><code>D4</code>, işlem uzunluğu 105, yüksekliği 18, derinliği 27. Z derinliğe iner, X/Y ile dikdörtgen çizilir, Z geri çıkar:</p>
+<pre><code class="language-text">L40101
+D4
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=105      (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=105     (Operation length)
+R11=18      (Operation heigth)
+R12=0           (Operation diameter)
+R13=27      (Operation depth)
+R15=0           (X begin pos)
+R17=1000        (Operation speed -high)
+R18=700     (Operation speed -low)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0020 G00 G90 X=R5+R3 Y=R6 Z=R7
+ (-----------------------------------------------)
+ (------------------- Shape 1 -------------------)
+
+N0050 G01 G91 Z=R13 F=R17
+N0070 G01 G91 Y=R11/2-R3
+N0075 G01 G91 X=R10-R3-R3 F=R18
+N0080 G01 G91 Y=-R11+R3+R3
+N0085 G01 G91 X=-R10+R3+R3
+N0110 G01 G91 Y=R11/2-R3
+N0130 G00 G91 Z=-R13
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<h3 id="ornek-3-uc-daire-cok-sekilli-l30101">Örnek 3 — üç daire, çok şekilli (<code>L30101</code>)</h3>
+<p><code>D3</code>. Üç şeklin her biri çap 10, derinlik 35; ikinci ve üçüncü şeklin X başlangıcı 21,2'dir. Aşağıda yalnızca birinci şekil gösterilmiştir:</p>
+<pre><code class="language-text">L30101
+D3
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R80            (Quit g code after assigned R Parameters)
+R9=53.5         (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=0           (Operation length)
+R11=0       (Operation heigth)
+R12=10      (Operation diameter)
+R13=35      (Operation depth)
+R15=0           (X begin pos)
+R17=2500        (Operation speed -high)
+R18=300     (Operation speed -low)
+    ...  (Shape 2 ve Shape 3 aynı yapıda; R20–R28 ve R30–R38)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8
+N0020 G00 G90 X=R5+R3 Y=R6 Z=R7
+(-----------------------------------------------)
+(------------------- Shape 1 -------------------)
+N0030 G00 G91 X=R12/2-R3
+N0040 G01 G91 F=R17 Y=R13
+N0050 G18 G03 F=R18
+N0060 X=R12/2-R3 U=R12/2-R3
+N0070 I=-R12/2+R3
+N0080 G00 G91 X=-R12/2+R3
+N0090 G00 G91 Y=-R13
+    ...  (Shape 2 ve Shape 3 aynı yapıda; R20–R28 ve R30–R38)
+</code></pre>
+<h3 id="testere-kesim-alt-programlar-subs">Testere kesim alt programları (<code>SUBS</code>)</h3>
+<p><code>SUBS</code> klasöründeki alt programlar testere ile kesim yapar ve <code>D20</code> ile çalışır. Y ekseni kesim konumu (<code>R19</code>), zemin konumu (<code>R20</code>), C ekseni açısı (<code>R8</code>) ve hız (<code>R17</code>) ile tanımlanır. Dosya adı aynı kuralla <code>L</code> + araç + operasyon + aksesuar biçimindedir, ancak altı hanelidir (<code>L200801</code>).</p>
+<p>Kesimi M komutları yürütür. PLC'deki karşılıkları:</p>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>PLC'de yaptığı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M71</code></td>
+<td>Testere motorunu çalıştırır ve keser</td>
+</tr>
+<tr>
+<td><code>M81</code></td>
+<td>Testere geri döner</td>
+</tr>
+<tr>
+<td><code>M77</code></td>
+<td>Baskıları basar</td>
+</tr>
+<tr>
+<td><code>M87</code></td>
+<td>Baskıları bırakır, profili / tutucuyu geri çeker</td>
+</tr>
+<tr>
+<td><code>M15</code></td>
+<td>Freze C ekseni Zimmer frenini aktif eder (arka kanalda RC1, ön kanalda RC2)</td>
+</tr>
+<tr>
+<td><code>M17</code></td>
+<td>Alt programın sonu; PLC yalnızca onaylar</td>
+</tr>
+</tbody>
+</table>
+<p><code>M70</code> ve <code>M80</code> bazı <code>SUBS</code> dosyalarında geçer, ancak bu makinenin PLC yazılımında bu kodlar için ayrı bir işlem yoktur.</p>
+<p>Tek kesim (<code>L200801</code>): testere kesim konumuna iner (<code>M71</code>), kesim yapılır, geri döner (<code>M81</code>) ve zemin konumuna gider:</p>
+<pre><code class="language-text">L200801
+R19=150         (Y Cut Pos)
+R20=-26         (Y Ground Pos)
+(R17=500        (Operation speed -high)
+
+N0010 D20
+N0020 G0 G90 Q1=R8
+N0030 M71
+N0040 G01 G90 F=R17 Y=R19
+N0050 G00 G90 Y=R20
+N0060 M81
+N0070 M17
+</code></pre>
+<p>İki kesim, baskılarla (<code>L200701</code>): ilk kesimden sonra baskılar bırakılıp tutucu geri alınır (<code>M87</code>), C ekseni 135° olur, X ekseni <code>-R5</code> kadar kayar, baskılar basılır (<code>M77</code>) ve ikinci kesim yapılır:</p>
+<pre><code class="language-text">L200701
+D20
+(R1             (Sub G code name)
+(R3         (Tool radius)
+(R5         (Macro X begin position)
+(R6         (Macro Y begin position)
+(R7         (Macro Z begin position)
+(R8         (Macro angle)
+(R17            (Operation speed -high)
+(R80            (Quit g code after assigned R Parameters)
+(Q1:            (C Axis)
+(Y :            (Y1 Axis)
+(R9=0           (Total macro X length)
+(-----------------------------------------------)
+(----------------- PARAMTERES ------------------)
+(------------------- Shape 1 -------------------)
+R10=0           (Operation length)
+R11=0           (Operation heigth)
+R12=0           (Operation diameter)
+R13=10          (Operation depth)
+R15=0           (X begin pos)
+R18=500         (Operation speed -low)
+R19=150         (Y Cut Pos)
+R20=-40         (Y Ground Pos)
+@122 R80 K1 K5000
+(-----------------------------------------------)
+(------------------- G CODES -------------------)
+N0010 G00 G90 Q1=R8 X
+(-----------------------------------------------)
+N0020 M71
+N0030 G01 G90 F=R17 Y=R19
+N0040 M81
+N0050 G00 G90 Y=R20
+N0060 M87       (BASKILARI BIRAK VE TUTUCU GRIPPER GERI)
+N0070 G00 G90 Q1=135 G91 X=-R5  (C 135 X KESIM POZ)
+N0080 M77       (BASKILARI BAS)
+N0090 M71
+N0100 G01 G90 F=R17 Y=R19
+N0110 M81
+N0120 G00 G90 Y=R20
+(-----------------------------------------------)
+N5000 M17
+</code></pre>
+<p>Bu örnekler makinenin G kod klasörlerinden alınmıştır. Parametre değerleri (<code>R10</code>–<code>R20</code>, hızlar, derinlikler) profile ve makineye göre değişir; üretimde kendi makinenizin G kodlarını esas alın.</p>
+<h2 id="temsili-dosya">Temsili dosya</h2>
+<p><a href="downloads/SC224_Job_Example.csv">30 sütunlu SC224 örnek CSV'sini indir</a></p>
+<p>Örnekte müşteri, sipariş ve profil değerleri temsilidir. Ayırıcı <code>;</code> kullanılmıştır. Üretimden önce kendi makinenizin profil, işlem ve aktarım ayarlarıyla eşleştirin.</p>
+<h2 id="aktarmdan-once-kontrol">Aktarımdan önce kontrol</h2>
+<ol>
+<li>Sütun başlıklarını ve satırlardaki alan sayısını örnek dosyayla karşılaştırın; boş alanlar sonraki sütunları kaydırmamalıdır.</li>
+<li>Çubuk numarası, çubuk içi parça sırası, çubuk / parça boyları ve kesim açılarını kontrol edin.</li>
+<li>Profil ve ana profil kodlarının makinede doğru tanımlarla eşleştiğini doğrulayın.</li>
+<li><code>nccode</code> bloklarının <strong>12 karakter</strong> olduğunu ve Tool kodunun <strong>2 hane</strong> yazıldığını kontrol edin; baştaki sıfırları koruyun.</li>
+<li>Tool kodlarının SC224 tablosuna uyduğunu kontrol edin (<code>20</code> kesim, <code>41</code>–<code>44</code> kertme, <code>51</code>–<code>53</code> delme / vidalama).</li>
+<li>Aktarımdan sonra parça listesinde boyları ve işlem görünümünü kontrol edin.</li>
+</ol>
+<p><a href="index.html">MSC ana sayfası</a> · <a href="macro_mapping_tr.html">Makro Eşleştirme</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.expand", "navigation.top", "search.highlight"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
