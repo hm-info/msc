@@ -162,7 +162,6 @@ M30
 |---|---|
 | `CNC/SUBM` | Freze makroları (Tool 1–4, yani `D1`–`D4`) ve `Templates` alt klasörü |
 | `CNC/SUBS` | Kesim (testere) alt programları (`D20`) |
-| `CNC/SUBS_CuttingWithCylinder` | Kesim testere pistonu ile yapılacaksa kullanılan kesim alt programları |
 
 ### Dosya adı
 
