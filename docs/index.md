@@ -22,6 +22,12 @@ hide:
     <p>NR241 ile aynı dosya düzeni; 12 karakterlik nccode işlem bloğu ve NR biçiminden farkı.</p>
     <span class="guide-card__action">Rehberi aç</span>
   </a>
+  <a class="guide-card" href="sc224_job_file_tr.html">
+    <span class="guide-card__label">İş dosyaları · SC224</span>
+    <h2>SC224</h2>
+    <p>30 sütunlu dosya düzeni, 12 karakterlik nccode işlem bloğu ve SC224 tool kodları (freze, kertme, delme, vidalama).</p>
+    <span class="guide-card__action">Rehberi aç</span>
+  </a>
   <a class="guide-card" href="profile_definitions_tr.html">
     <span class="guide-card__label">Makine ayarları · Profil</span>
     <h2>Profil tanımları</h2>

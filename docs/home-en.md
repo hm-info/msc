@@ -22,6 +22,12 @@ hide:
     <p>Same file layout as NR241; the 12-character nccode operation block and how it differs from the NR format.</p>
     <span class="guide-card__action">Open guide</span>
   </a>
+  <a class="guide-card" href="sc224_job_file_en.html">
+    <span class="guide-card__label">Job files · SC224</span>
+    <h2>SC224</h2>
+    <p>The 30-column file layout, the 12-character nccode operation block and the SC224 tool codes (milling, notching, drilling, screwing).</p>
+    <span class="guide-card__action">Open guide</span>
+  </a>
   <a class="guide-card" href="profile_definitions_en.html">
     <span class="guide-card__label">Machine settings · Profile</span>
     <h2>Profile definitions</h2>
