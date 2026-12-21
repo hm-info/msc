@@ -199,7 +199,7 @@ Her şekil için sekiz parametrelik bir blok vardır. Birinci şekil `R10`–`R1
 | `RX7` | İşlem hızı, hızlı |
 | `RX8` | İşlem hızı, yavaş |
 
-Dosyalardaki `@122 R80 K1 K5000` satırı, `R80 = 1` olduğunda programı `N5000` satırına (`M17`, alt programın sonu) atlatır; makine bu şekilde yalnızca parametreleri okutur. Konumlama `G00 G90 Q1=R8`, `X=R5 Z=R7`, `Y=R6` ile yapılır. `M15` freze kanalındaki fren komutudur (arka kanalda RC1, ön kanalda RC2 ekseni).
+Dosyalardaki `@122 R80 K1 K5000` satırı, `R80 = 1` olduğunda programı `N5000` satırına (`M17`, alt programın sonu) atlatır; makine bu şekilde yalnızca parametreleri okutur. Konumlama `G00 G90 Q1=R8`, `X=R5 Z=R7`, `Y=R6` ile yapılır. `M15` freze C ekseni Zimmer frenini aktif eder (arka kanalda RC1, ön kanalda RC2).
 
 ### Örnek 1 — tek şekilli düz dalma (`L10101`)
 
@@ -329,25 +329,24 @@ N0090 G00 G91 Y=-R13
     ...  (Shape 2 ve Shape 3 aynı yapıda; R20–R28 ve R30–R38)
 ```
 
-### Kesim alt programları (`SUBS`)
+### Testere kesim alt programları (`SUBS`)
 
-`SUBS` klasöründeki alt programlar `D20` ile çalışır; Y ekseni kesim konumu (`R19`) ve zemin konumu (`R20`), C ekseni açısı (`R8`) ve hız (`R17`) ile tanımlanır. Dosya adı aynı kuralla `L` + araç + operasyon + aksesuar biçimindedir, ancak altı hanelidir (`L200101`).
+`SUBS` klasöründeki alt programlar testere ile kesim yapar ve `D20` ile çalışır. Y ekseni kesim konumu (`R19`), zemin konumu (`R20`), C ekseni açısı (`R8`) ve hız (`R17`) ile tanımlanır. Dosya adı aynı kuralla `L` + araç + operasyon + aksesuar biçimindedir, ancak altı hanelidir (`L200801`).
 
-Yalnızca açı verir (`L200101`):
+Kesimi M komutları yürütür. PLC'deki karşılıkları:
 
-```text
-(Q1: C Axis)
-(Q2: X1 Axis)
+| Komut | PLC'de yaptığı |
+|---|---|
+| `M71` | Testere motorunu çalıştırır ve keser |
+| `M81` | Testere geri döner |
+| `M77` | Baskıları basar |
+| `M87` | Baskıları bırakır, profili / tutucuyu geri çeker |
+| `M15` | Freze C ekseni Zimmer frenini aktif eder (arka kanalda RC1, ön kanalda RC2) |
+| `M17` | Alt programın sonu; PLC yalnızca onaylar |
 
-L200101
-N0010 D20
-N0020 G0 G90 Q1=R8
-N0030 M70
-N0040 M80
-N0050 M17
-```
+`M70` ve `M80` bazı `SUBS` dosyalarında geçer, ancak bu makinenin PLC yazılımında bu kodlar için ayrı bir işlem yoktur.
 
-Kesim ve zemin konumları ile tek kesim (`L200801`):
+Tek kesim (`L200801`): testere kesim konumuna iner (`M71`), kesim yapılır, geri döner (`M81`) ve zemin konumuna gider:
 
 ```text
 L200801
@@ -364,10 +363,10 @@ N0060 M81
 N0070 M17
 ```
 
-İki kesimli (`L200401`): ilk kesimden sonra C ekseni 135° olur, X ekseni `R10 − R5` kadar ilerler ve ikinci kesim yapılır:
+İki kesim, baskılarla (`L200701`): ilk kesimden sonra baskılar bırakılıp tutucu geri alınır (`M87`), C ekseni 135° olur, X ekseni `-R5` kadar kayar, baskılar basılır (`M77`) ve ikinci kesim yapılır:
 
 ```text
-L200401
+L200701
 D20
 (R1             (Sub G code name)
 (R3         (Tool radius)
@@ -383,14 +382,14 @@ D20
 (-----------------------------------------------)
 (----------------- PARAMTERES ------------------)
 (------------------- Shape 1 -------------------)
-R10=33.5        (Operation length)
-R11=0       (Operation heigth)
+R10=0           (Operation length)
+R11=0           (Operation heigth)
 R12=0           (Operation diameter)
-R13=0           (Operation depth)
+R13=10          (Operation depth)
 R15=0           (X begin pos)
-R18=0           (Operation speed -low)
-R19=150     (Y Cut Pos)
-R20=-40     (Y Ground Pos)
+R18=500         (Operation speed -low)
+R19=150         (Y Cut Pos)
+R20=-40         (Y Ground Pos)
 @122 R80 K1 K5000
 (-----------------------------------------------)
 (------------------- G CODES -------------------)
@@ -400,16 +399,16 @@ N0020 M71
 N0030 G01 G90 F=R17 Y=R19
 N0040 M81
 N0050 G00 G90 Y=R20
-N0060 G00 G90 Q1=135 G91 X=-R5+R10
-N0070 M71
-N0080 G01 G90 F=R17 Y=R19
-N0090 M81
-N0100 G00 G90 Y=R20
+N0060 M87       (BASKILARI BIRAK VE TUTUCU GRIPPER GERI)
+N0070 G00 G90 Q1=135 G91 X=-R5  (C 135 X KESIM POZ)
+N0080 M77       (BASKILARI BAS)
+N0090 M71
+N0100 G01 G90 F=R17 Y=R19
+N0110 M81
+N0120 G00 G90 Y=R20
 (-----------------------------------------------)
 N5000 M17
 ```
-
-`M70`, `M71`, `M80` ve `M81` makine M komutlarıdır; PLC'de tanımlanır ve bu rehberde açıklanmaz.
 
 Bu örnekler makinenin G kod klasörlerinden alınmıştır. Parametre değerleri (`R10`–`R20`, hızlar, derinlikler) profile ve makineye göre değişir; üretimde kendi makinenizin G kodlarını esas alın.
 

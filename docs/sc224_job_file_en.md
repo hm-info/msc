@@ -199,7 +199,7 @@ Each shape has a block of eight parameters. Shape 1 uses `R10`–`R18`, shape 2 
 | `RX7` | Operation speed, high |
 | `RX8` | Operation speed, low |
 
-The `@122 R80 K1 K5000` line in the files jumps to line `N5000` (`M17`, end of the subprogram) when `R80 = 1`; this is how the machine reads only the parameters. Positioning is done with `G00 G90 Q1=R8`, `X=R5 Z=R7` and `Y=R6`. `M15` is the brake command on the milling channel (axis RC1 on the rear channel, RC2 on the front channel).
+The `@122 R80 K1 K5000` line in the files jumps to line `N5000` (`M17`, end of the subprogram) when `R80 = 1`; this is how the machine reads only the parameters. Positioning is done with `G00 G90 Q1=R8`, `X=R5 Z=R7` and `Y=R6`. `M15` activates the Zimmer brake of the milling C axis (RC1 on the rear channel, RC2 on the front channel).
 
 ### Example 1 — single-shape straight plunge (`L10101`)
 
@@ -329,25 +329,24 @@ N0090 G00 G91 Y=-R13
     ...  (Shape 2 and Shape 3 have the same structure; R20–R28 and R30–R38)
 ```
 
-### Cutting subprograms (`SUBS`)
+### Saw cutting subprograms (`SUBS`)
 
-The subprograms in `SUBS` run with `D20`; they are defined by the Y-axis cutting position (`R19`) and ground position (`R20`), the C-axis angle (`R8`) and speed (`R17`). File names follow the same rule, `L` + tool + operation + accessory, but with six digits (`L200101`).
+The subprograms in `SUBS` cut with the saw and run with `D20`. They are defined by the Y-axis cutting position (`R19`) and ground position (`R20`), the C-axis angle (`R8`) and speed (`R17`). File names follow the same rule, `L` + tool + operation + accessory, but with six digits (`L200801`).
 
-Angle only (`L200101`):
+The cut is carried out by M commands. What they do in the PLC:
 
-```text
-(Q1: C Axis)
-(Q2: X1 Axis)
+| Command | What it does in the PLC |
+|---|---|
+| `M71` | Runs the saw motor and cuts |
+| `M81` | Saw returns |
+| `M77` | Presses the clamps |
+| `M87` | Releases the clamps and pulls the profile / gripper back |
+| `M15` | Activates the Zimmer brake of the milling C axis (RC1 on the rear channel, RC2 on the front channel) |
+| `M17` | End of the subprogram; the PLC only acknowledges it |
 
-L200101
-N0010 D20
-N0020 G0 G90 Q1=R8
-N0030 M70
-N0040 M80
-N0050 M17
-```
+`M70` and `M80` appear in some `SUBS` files, but this machine's PLC software has no separate handling for these codes.
 
-Single cut with cutting and ground positions (`L200801`):
+Single cut (`L200801`): the saw goes to the cutting position (`M71`), cuts, returns (`M81`) and moves to the ground position:
 
 ```text
 L200801
@@ -364,10 +363,10 @@ N0060 M81
 N0070 M17
 ```
 
-Two cuts (`L200401`): after the first cut the C axis goes to 135°, the X axis advances by `R10 − R5` and the second cut is made:
+Two cuts with clamps (`L200701`): after the first cut the clamps are released and the gripper pulled back (`M87`), the C axis goes to 135°, the X axis moves by `-R5`, the clamps are pressed (`M77`) and the second cut is made:
 
 ```text
-L200401
+L200701
 D20
 (R1             (Sub G code name)
 (R3         (Tool radius)
@@ -383,14 +382,14 @@ D20
 (-----------------------------------------------)
 (----------------- PARAMTERES ------------------)
 (------------------- Shape 1 -------------------)
-R10=33.5        (Operation length)
-R11=0       (Operation heigth)
+R10=0           (Operation length)
+R11=0           (Operation heigth)
 R12=0           (Operation diameter)
-R13=0           (Operation depth)
+R13=10          (Operation depth)
 R15=0           (X begin pos)
-R18=0           (Operation speed -low)
-R19=150     (Y Cut Pos)
-R20=-40     (Y Ground Pos)
+R18=500         (Operation speed -low)
+R19=150         (Y Cut Pos)
+R20=-40         (Y Ground Pos)
 @122 R80 K1 K5000
 (-----------------------------------------------)
 (------------------- G CODES -------------------)
@@ -400,16 +399,16 @@ N0020 M71
 N0030 G01 G90 F=R17 Y=R19
 N0040 M81
 N0050 G00 G90 Y=R20
-N0060 G00 G90 Q1=135 G91 X=-R5+R10
-N0070 M71
-N0080 G01 G90 F=R17 Y=R19
-N0090 M81
-N0100 G00 G90 Y=R20
+N0060 M87       (BASKILARI BIRAK VE TUTUCU GRIPPER GERI)
+N0070 G00 G90 Q1=135 G91 X=-R5  (C 135 X KESIM POZ)
+N0080 M77       (BASKILARI BAS)
+N0090 M71
+N0100 G01 G90 F=R17 Y=R19
+N0110 M81
+N0120 G00 G90 Y=R20
 (-----------------------------------------------)
 N5000 M17
 ```
-
-`M70`, `M71`, `M80` and `M81` are machine M commands; they are defined in the PLC and are not described in this guide.
 
 These examples are taken from the machine's G-code folders. Parameter values (`R10`–`R20`, speeds, depths) vary by profile and machine; use your own machine's G-code in production.
 
